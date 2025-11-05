@@ -10,9 +10,14 @@ class LogoutTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color errorColor = Theme.of(context).colorScheme.error;
+    // ---
+
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: cardColor, // GANTI: Menggunakan cardColor
         borderRadius: BorderRadius.circular(16),
       ),
       child: ListTile(
@@ -20,7 +25,7 @@ class LogoutTile extends StatelessWidget {
           child: Text(
             'Log Out',
             style: TextStyle(
-              color: Colors.red,
+              color: errorColor, // GANTI: Menggunakan errorColor
               fontWeight: FontWeight.w500,
             ),
           ),

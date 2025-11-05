@@ -14,6 +14,11 @@ class TodoDeleteDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    // AlertDialog secara otomatis menggunakan cardColor dan textTheme dari tema
+    final Color errorColor = Theme.of(context).colorScheme.error;
+    // ---
+
     return AlertDialog(
       title: const Text('Hapus Todo'),
       content: Text(
@@ -28,9 +33,9 @@ class TodoDeleteDialog extends StatelessWidget {
         ),
         TextButton(
           onPressed: onDelete,
-          child: const Text(
+          child: Text(
             'Hapus',
-            style: TextStyle(color: Colors.red),
+            style: TextStyle(color: errorColor), // GANTI
           ),
         ),
       ],

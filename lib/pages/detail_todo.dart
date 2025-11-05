@@ -197,9 +197,13 @@ class _DetailTodoPageState extends State<DetailTodoPage> {
 
   // Show delete confirmation dialog
   void _showDeleteConfirmation() {
+    // Ambil warna error dari tema
+    final Color errorColor = Theme.of(context).colorScheme.error;
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
+        // AlertDialog akan otomatis menggunakan tema
         return AlertDialog(
           title: const Text('Hapus Todo'),
           content: const Text(
@@ -213,7 +217,7 @@ class _DetailTodoPageState extends State<DetailTodoPage> {
               },
             ),
             TextButton(
-              child: const Text('Hapus', style: TextStyle(color: Colors.red)),
+              child: Text('Hapus', style: TextStyle(color: errorColor)), // GANTI
               onPressed: () {
                 Navigator.of(context).pop();
                 _deleteTodo();
@@ -227,8 +231,14 @@ class _DetailTodoPageState extends State<DetailTodoPage> {
 
   // Show options menu when more button is clicked
   void _showMoreOptions() {
+    // Ambil warna error dan ikon dari tema
+    final Color errorColor = Theme.of(context).colorScheme.error;
+    // ✅ PERBAIKAN: Tambahkan fallback color
+    final Color iconColor = Theme.of(context).iconTheme.color ?? Theme.of(context).hintColor;
+
     showModalBottomSheet(
       context: context,
+      // Bottom sheet akan otomatis menggunakan warna tema
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -238,10 +248,10 @@ class _DetailTodoPageState extends State<DetailTodoPage> {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: const Icon(Icons.delete, color: Colors.red),
-              title: const Text(
+              leading: Icon(Icons.delete, color: errorColor), // GANTI
+              title: Text(
                 'Hapus Todo',
-                style: TextStyle(color: Colors.red),
+                style: TextStyle(color: errorColor), // GANTI
               ),
               onTap: () {
                 Navigator.pop(context); // Close bottom sheet
@@ -249,7 +259,7 @@ class _DetailTodoPageState extends State<DetailTodoPage> {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.cancel),
+              leading: Icon(Icons.cancel, color: iconColor), // GANTI
               title: const Text('Batal'),
               onTap: () {
                 Navigator.pop(context); // Close bottom sheet
@@ -390,10 +400,11 @@ class _DetailTodoPageState extends State<DetailTodoPage> {
     final Color backgroundColor = TaskUtils.getColorFromString(widget.todoColor);
 
     return Scaffold(
+      // Scaffold akan otomatis menggunakan scaffoldBackgroundColor
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
-            backgroundColor: backgroundColor,
+            backgroundColor: backgroundColor, // Tetap dinamis
             pinned: true,
             expandedHeight: 150,
             flexibleSpace: FlexibleSpaceBar(
@@ -424,7 +435,7 @@ class _DetailTodoPageState extends State<DetailTodoPage> {
             actions: [
               IconButton(
                 key: _moreOptionsKey,
-                icon: const Icon(Icons.more_horiz, color: Colors.white),
+                icon: const Icon(Icons.more_horiz, color: Colors.white), // Tetap putih
                 onPressed: _showMoreOptions,
               ),
             ],

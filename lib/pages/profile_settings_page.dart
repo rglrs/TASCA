@@ -155,7 +155,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       }
 
       final response = await http.get(
-        Uri.parse('https://api.tascaid.com/api/profile'),
+        Uri.parse('http://192.168.0.124:8080/api/profile'),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json',
@@ -186,13 +186,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
               profileImageUrl = data['picture'];
             } else {
               profileImageUrl =
-                  'https://api.tascaid.com/storage/${data['picture']}';
+                  'http://192.168.0.124:8080/storage/${data['picture']}';
 
               if (data['picture'].startsWith('/')) {
-                profileImageUrl = 'https://api.tascaid.com${data['picture']}';
+                profileImageUrl = 'http://192.168.0.124:8080${data['picture']}';
               } else {
                 profileImageUrl =
-                    'https://api.tascaid.com/storage/upload/${data['picture']}';
+                    'http://192.168.0.124:8080/${data['picture']}';
               }
             }
           } else {
@@ -255,7 +255,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
       var request = http.MultipartRequest(
         'PATCH',
-        Uri.parse('https://api.tascaid.com/api/profile/update'),
+        Uri.parse('http://192.168.0.124:8080/api/profile/update'),
       );
 
       request.headers.addAll({'Authorization': 'Bearer $token'});
@@ -346,7 +346,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             if (pictureUrl.startsWith('http')) {
               profileImageUrl = pictureUrl;
             } else {
-              profileImageUrl = 'https://api.tascaid.com/storage/$pictureUrl';
+              profileImageUrl = 'http://192.168.0.124:8080/storage/$pictureUrl';
             }
             originalPicture = profileImageUrl;
           }
@@ -418,11 +418,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
     try {
       final ImageSource? source = await showModalBottomSheet<ImageSource>(
         context: context,
-        backgroundColor: Colors.white,
+        // GANTI: Biarkan null agar mengambil warna BottomSheet dari tema
+        // backgroundColor: Colors.white,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
         builder: (BuildContext context) {
+          // --- Ambil warna dari Tema ---
+          final Color dragHandleColor = Theme.of(context).dividerColor;
+          final Color titleColor = Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black;
+          final Color primaryColor = Theme.of(context).primaryColor;
+          // ---
+
           return SafeArea(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -432,7 +439,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   height: 4,
                   width: 40,
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
+                    color: dragHandleColor, // GANTI
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -443,7 +450,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: Colors.black87,
+                      color: titleColor, // GANTI
                     ),
                   ),
                 ),
@@ -452,12 +459,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   leading: Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF8B7DFA).withOpacity(0.1),
+                      color: primaryColor.withOpacity(0.1), // GANTI
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.camera_alt,
-                      color: Color(0xFF8B7DFA),
+                      color: primaryColor, // GANTI
                     ),
                   ),
                   title: const Text('Kamera'),
@@ -471,12 +478,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   leading: Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF8B7DFA).withOpacity(0.1),
+                      color: primaryColor.withOpacity(0.1), // GANTI
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.photo_library,
-                      color: Color(0xFF8B7DFA),
+                      color: primaryColor, // GANTI
                     ),
                   ),
                   title: const Text('Galeri'),
@@ -564,6 +571,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   // function untuk crop image
   Future<CroppedFile?> _safeCropImage(String imagePath) async {
+    // --- Ambil warna dari Tema ---
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color onPrimaryColor = Theme.of(context).colorScheme.onPrimary;
+    final Color cropBackgroundColor = Theme.of(context).brightness == Brightness.dark ? Colors.black : Colors.white;
+    final Color cropFrameColor = Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black;
+    // ---
+
     try {
       return await ImageCropper().cropImage(
         sourcePath: imagePath,
@@ -571,18 +585,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
         uiSettings: [
           AndroidUiSettings(
             toolbarTitle: 'Crop Foto Profil',
-            toolbarColor: const Color(0xFF8B7DFA),
-            toolbarWidgetColor: Colors.white,
-            backgroundColor: Colors.black,
-            activeControlsWidgetColor: const Color(0xFF8B7DFA),
+            toolbarColor: primaryColor, // GANTI
+            toolbarWidgetColor: onPrimaryColor, // GANTI
+            backgroundColor: cropBackgroundColor, // GANTI
+            activeControlsWidgetColor: primaryColor, // GANTI
             lockAspectRatio: false,
             showCropGrid: true,
             initAspectRatio: CropAspectRatioPreset.square,
             hideBottomControls: false,
             cropFrameStrokeWidth: 2,
             cropGridStrokeWidth: 1,
-            cropFrameColor: Colors.white,
-            cropGridColor: Colors.white54,
+            cropFrameColor: cropFrameColor, // GANTI
+            cropGridColor: cropFrameColor.withOpacity(0.5), // GANTI
             statusBarColor: Colors.transparent,
           ),
           IOSUiSettings(
@@ -636,7 +650,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     showDialog(
       context: context,
       builder:
-          (ctx) => AlertDialog(
+          (ctx) => AlertDialog( // Otomatis pakai tema
             title: const Text('Error'),
             content: Text(message),
             actions: [
@@ -671,7 +685,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 child: Container(
                   width: double.infinity,
                   height: double.infinity,
-                  color: Colors.black.withOpacity(0.8),
+                  color: Colors.black.withOpacity(0.8), // Biarkan hitam
                   child:
                       _selectedImage != null
                           ? Image.file(_selectedImage!, fit: BoxFit.contain)
@@ -699,7 +713,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               return const Center(
                                 child: Text(
                                   'Gagal memuat gambar',
-                                  style: TextStyle(color: Colors.white),
+                                  style: TextStyle(color: Colors.white), // Biarkan putih
                                 ),
                               );
                             },
@@ -712,7 +726,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 top: MediaQuery.of(context).padding.top + 10,
                 right: 10,
                 child: IconButton(
-                  icon: const Icon(Icons.close, color: Colors.white, size: 30),
+                  icon: const Icon(Icons.close, color: Colors.white, size: 30), // Biarkan putih
                   onPressed: () => Navigator.of(context).pop(),
                 ),
               ),
@@ -734,30 +748,36 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color shadowColor = Theme.of(context).shadowColor.withOpacity(0.1);
+    // ---
+
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        // GANTI: Icon dan Teks akan otomatis menggunakan appBarTheme
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          icon: const Icon(Icons.arrow_back),
           onPressed: () {
             Navigator.of(context).pop(true);
           },
         ),
         title: const Text(
           'Profile',
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
       ),
       body: Container(
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage('images/background.png'),
-            fit: BoxFit.cover,
-          ),
-        ),
+        // GANTI: Hapus background image, biarkan scaffoldBackgroundColor dari tema
+        // decoration: const BoxDecoration(
+        //   image: DecorationImage(
+        //     image: AssetImage('images/background.png'),
+        //     fit: BoxFit.cover,
+        //   ),
+        // ),
         child: SafeArea(
           child:
               isLoading
@@ -780,11 +800,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         // Profile Information Card
                         Container(
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: cardColor, // GANTI
                             borderRadius: BorderRadius.circular(16),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.grey.withOpacity(0.1),
+                                color: shadowColor, // GANTI
                                 spreadRadius: 1,
                                 blurRadius: 5,
                                 offset: const Offset(0, 2),

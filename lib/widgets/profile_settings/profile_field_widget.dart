@@ -16,20 +16,29 @@ class ProfileFieldWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color labelColor = Theme.of(context).hintColor.withOpacity(0.7);
+    final Color borderColor = Theme.of(context).dividerColor;
+    final Color editableBackgroundColor = Theme.of(context).cardColor; // Ganti Colors.white
+    final Color readOnlyBackgroundColor = Theme.of(context).dividerColor.withOpacity(0.2); // Ganti Colors.grey.shade50
+    final Color editableTextColor = Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black;
+    final Color readOnlyTextColor = Theme.of(context).hintColor; // Ganti Colors.grey.shade700
+    // ---
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           label,
-          style: TextStyle(fontSize: 14, color: Colors.grey.shade400),
+          style: TextStyle(fontSize: 14, color: labelColor), // GANTI
         ),
         const SizedBox(height: 6),
         Container(
           height: 50,
           decoration: BoxDecoration(
-            border: Border.all(color: Colors.grey.withOpacity(0.2)),
+            border: Border.all(color: borderColor), // GANTI
             borderRadius: BorderRadius.circular(8),
-            color: editable ? Colors.white : Colors.grey.shade50,
+            color: editable ? editableBackgroundColor : readOnlyBackgroundColor, // GANTI
           ),
           child: Row(
             children: [
@@ -47,7 +56,7 @@ class ProfileFieldWidget extends StatelessWidget {
                     ),
                     style: TextStyle(
                       fontSize: 15,
-                      color: editable ? Colors.black : Colors.grey.shade700,
+                      color: editable ? editableTextColor : readOnlyTextColor, // GANTI
                     ),
                   ),
                 ),

@@ -69,7 +69,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
       }
 
       final response = await http.patch(
-        Uri.parse('https://api.tascaid.com/api/profile/change-password'),
+        Uri.parse('http://192.168.0.124:8080/api/profile/change-password'),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json',
@@ -116,22 +116,30 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color scaffoldBackgroundColor = Theme.of(context).scaffoldBackgroundColor;
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color shadowColor = Theme.of(context).shadowColor.withOpacity(0.05);
+    final Color hintColor = Theme.of(context).hintColor;
+    final Color borderColor = Theme.of(context).dividerColor;
+    final Color errorColor = Theme.of(context).colorScheme.error;
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color onPrimaryColor = Theme.of(context).colorScheme.onPrimary;
+    // ---
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF0E9F7),
+      backgroundColor: scaffoldBackgroundColor, // GANTI
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        // Icon dan Judul akan otomatis mengambil warna dari appBarTheme
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          icon: const Icon(Icons.arrow_back), // Warna diatur oleh appBarTheme
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: const Text(
           'Change Password',
-          style: TextStyle(
-            color: Colors.black,
-            fontWeight: FontWeight.bold,
-            fontSize: 20,
-          ),
+          // Style diatur oleh appBarTheme
         ),
         centerTitle: true,
       ),
@@ -146,11 +154,11 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                 margin: const EdgeInsets.only(top: 20),
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: cardColor, // GANTI
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: shadowColor, // GANTI
                       blurRadius: 10,
                       spreadRadius: 1,
                     ),
@@ -160,9 +168,9 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // Current Password Field
-                    const Text(
+                    Text(
                       'Current Password',
-                      style: TextStyle(color: Colors.grey, fontSize: 16),
+                      style: TextStyle(color: hintColor, fontSize: 16), // GANTI
                     ),
                     const SizedBox(height: 8),
                     TextField(
@@ -172,13 +180,13 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                           borderSide: BorderSide(
-                            color: Colors.grey.withOpacity(0.3),
+                            color: borderColor, // GANTI
                           ),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                           borderSide: BorderSide(
-                            color: Colors.grey.withOpacity(0.3),
+                            color: borderColor, // GANTI
                           ),
                         ),
                         contentPadding: const EdgeInsets.symmetric(
@@ -190,7 +198,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                             _isCurrentPasswordVisible
                                 ? Icons.visibility_off
                                 : Icons.visibility,
-                            color: Colors.grey,
+                            color: hintColor, // GANTI
                           ),
                           onPressed: () {
                             setState(() {
@@ -205,9 +213,9 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                     const SizedBox(height: 20),
 
                     // New Password Field
-                    const Text(
+                    Text(
                       'New Password',
-                      style: TextStyle(color: Colors.grey, fontSize: 16),
+                      style: TextStyle(color: hintColor, fontSize: 16), // GANTI
                     ),
                     const SizedBox(height: 8),
                     TextField(
@@ -217,13 +225,13 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                           borderSide: BorderSide(
-                            color: Colors.grey.withOpacity(0.3),
+                            color: borderColor, // GANTI
                           ),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                           borderSide: BorderSide(
-                            color: Colors.grey.withOpacity(0.3),
+                            color: borderColor, // GANTI
                           ),
                         ),
                         contentPadding: const EdgeInsets.symmetric(
@@ -235,7 +243,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                             _isNewPasswordVisible
                                 ? Icons.visibility_off
                                 : Icons.visibility,
-                            color: Colors.grey,
+                            color: hintColor, // GANTI
                           ),
                           onPressed: () {
                             setState(() {
@@ -249,9 +257,9 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                     const SizedBox(height: 20),
 
                     // Confirm New Password Field
-                    const Text(
+                    Text(
                       'Confirm New Password',
-                      style: TextStyle(color: Colors.grey, fontSize: 16),
+                      style: TextStyle(color: hintColor, fontSize: 16), // GANTI
                     ),
                     const SizedBox(height: 8),
                     TextField(
@@ -261,13 +269,13 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                           borderSide: BorderSide(
-                            color: Colors.grey.withOpacity(0.3),
+                            color: borderColor, // GANTI
                           ),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                           borderSide: BorderSide(
-                            color: Colors.grey.withOpacity(0.3),
+                            color: borderColor, // GANTI
                           ),
                         ),
                         contentPadding: const EdgeInsets.symmetric(
@@ -279,7 +287,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                             _isConfirmPasswordVisible
                                 ? Icons.visibility_off
                                 : Icons.visibility,
-                            color: Colors.grey,
+                            color: hintColor, // GANTI
                           ),
                           onPressed: () {
                             setState(() {
@@ -300,8 +308,8 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                   padding: const EdgeInsets.only(top: 16.0),
                   child: Text(
                     _errorMessage,
-                    style: const TextStyle(
-                      color: Colors.red,
+                    style: TextStyle(
+                      color: errorColor, // GANTI
                       fontWeight: FontWeight.w500,
                     ),
                     textAlign: TextAlign.center,
@@ -314,23 +322,21 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                 child: ElevatedButton(
                   onPressed: _isLoading ? null : _changePassword,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF8B7DFA),
-                    foregroundColor: Colors.white,
+                    backgroundColor: primaryColor, // GANTI
+                    foregroundColor: onPrimaryColor, // GANTI
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    disabledBackgroundColor: const Color(
-                      0xFF8B7DFA,
-                    ).withOpacity(0.6),
+                    disabledBackgroundColor: primaryColor.withOpacity(0.6), // GANTI
                   ),
                   child:
                       _isLoading
-                          ? const SizedBox(
+                          ? SizedBox(
                             height: 20,
                             width: 20,
                             child: CircularProgressIndicator(
-                              color: Colors.white,
+                              color: onPrimaryColor, // GANTI
                               strokeWidth: 2,
                             ),
                           )

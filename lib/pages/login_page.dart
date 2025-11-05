@@ -47,7 +47,7 @@ class _LoginPageState extends State<LoginPage> {
     if (token != null) {
       try {
         final response = await http.post(
-          Uri.parse('https://api.tascaid.com/api/validate_token'),
+          Uri.parse('http://192.168.0.124:8080/api/validate_token'),
           headers: {
             'Content-Type': 'application/json; charset=UTF-8',
             'Authorization': 'Bearer $token',
@@ -104,7 +104,7 @@ class _LoginPageState extends State<LoginPage> {
       }
 
       final response = await http.post(
-        Uri.parse('https://api.tascaid.com/api/login'),
+        Uri.parse('http://192.168.0.124:8080/api/login'),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
         },
@@ -155,6 +155,7 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void _showErrorMessage(String message) {
+    if (!mounted) return;
     setState(() {
       _isLoading = false;
     });
@@ -162,7 +163,8 @@ class _LoginPageState extends State<LoginPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: Colors.red,
+        // GANTI: Menggunakan warna error dari tema
+        backgroundColor: Theme.of(context).colorScheme.error,
         behavior: SnackBarBehavior.floating,
         duration: Duration(seconds: 3),
       ),
@@ -170,9 +172,11 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void _showSuccessMessage(String message) {
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
+        // Biarkan hijau untuk sukses, karena ini warna semantik
         backgroundColor: Colors.green,
         behavior: SnackBarBehavior.floating,
         duration: Duration(seconds: 3),
@@ -182,6 +186,14 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color onPrimaryColor = Theme.of(context).colorScheme.onPrimary;
+    final Color hintColor = Theme.of(context).hintColor;
+    // Scaffold akan otomatis mengambil warna dari scaffoldBackgroundColor tema
+    // ---
+
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -206,7 +218,7 @@ class _LoginPageState extends State<LoginPage> {
             Expanded(
               child: Container(
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: cardColor, // GANTI
                   borderRadius: BorderRadius.only(
                     topLeft: Radius.circular(30.0),
                     topRight: Radius.circular(30.0),
@@ -223,57 +235,69 @@ class _LoginPageState extends State<LoginPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        Text(
-                          'Sign In',
-                          style: TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.blue[800],
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                          child: Text(
+                            'Sign In',
+                            style: TextStyle(
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
+                              color: primaryColor, // GANTI
+                            ),
                           ),
                         ),
                         SizedBox(height: 5),
-                        Text(
-                          'Gabung bersama Tasca, produktif bersama',
-                          textAlign: TextAlign.left,
-                          style: TextStyle(color: Colors.grey[600]),
-                        ),
-                        SizedBox(height: 20),
-                        TextField(
-                          controller: loginIdentifierController,
-                          decoration: InputDecoration(
-                            labelText: 'Email atau Username',
-                            hintText: 'Masukkan email atau username Anda',
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.all(
-                                Radius.circular(12.0),
-                              ),
-                            ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                          child: Text(
+                            'Gabung bersama Tasca, produktif bersama',
+                            textAlign: TextAlign.left,
+                            style: TextStyle(color: hintColor), // GANTI
                           ),
-                          keyboardType: TextInputType.emailAddress,
                         ),
                         SizedBox(height: 20),
-                        TextField(
-                          controller: passwordController,
-                          obscureText: !_isPasswordVisible,
-                          decoration: InputDecoration(
-                            labelText: 'Password',
-                            hintText: 'Masukkan password Anda',
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.all(
-                                Radius.circular(12.0),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                          child: TextField(
+                            controller: loginIdentifierController,
+                            decoration: InputDecoration(
+                              labelText: 'Email atau Username',
+                              hintText: 'Masukkan email atau username Anda',
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.all(
+                                  Radius.circular(12.0),
+                                ),
                               ),
                             ),
-                            suffixIcon: IconButton(
-                              icon: Icon(
-                                _isPasswordVisible
-                                    ? Icons.visibility
-                                    : Icons.visibility_off,
+                            keyboardType: TextInputType.emailAddress,
+                          ),
+                        ),
+                        SizedBox(height: 20),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                          child: TextField(
+                            controller: passwordController,
+                            obscureText: !_isPasswordVisible,
+                            decoration: InputDecoration(
+                              labelText: 'Password',
+                              hintText: 'Masukkan password Anda',
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.all(
+                                  Radius.circular(12.0),
+                                ),
                               ),
-                              onPressed: () {
-                                setState(() {
-                                  _isPasswordVisible = !_isPasswordVisible;
-                                });
-                              },
+                              suffixIcon: IconButton(
+                                icon: Icon(
+                                  _isPasswordVisible
+                                      ? Icons.visibility
+                                      : Icons.visibility_off,
+                                ),
+                                onPressed: () {
+                                  setState(() {
+                                    _isPasswordVisible = !_isPasswordVisible;
+                                  });
+                                },
+                              ),
                             ),
                           ),
                         ),
@@ -289,49 +313,61 @@ class _LoginPageState extends State<LoginPage> {
                                 ),
                               );
                             },
+                            // GANTI: Menggunakan styleFrom untuk warna
+                            style: TextButton.styleFrom(
+                              foregroundColor: primaryColor,
+                            ),
                             child: Text('Lupa Kata Sandi?'),
                           ),
                         ),
-                        SizedBox(
-                          width: double.infinity,
-                          child: ElevatedButton(
-                            onPressed:
-                                _isLoading ? null : () => _login(context),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.blue,
-                              padding: EdgeInsets.symmetric(vertical: 15),
-                              textStyle: TextStyle(fontSize: 16),
-                            ),
-                            child:
-                                _isLoading
-                                    ? SizedBox(
-                                      height: 20,
-                                      width: 20,
-                                      child: CircularProgressIndicator(
-                                        color: Colors.white,
-                                        strokeWidth: 2.0,
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                          child: SizedBox(
+                            width: double.infinity,
+                            child: ElevatedButton(
+                              onPressed:
+                                  _isLoading ? null : () => _login(context),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: primaryColor, // GANTI
+                                padding: EdgeInsets.symmetric(vertical: 15),
+                                textStyle: TextStyle(fontSize: 16),
+                              ),
+                              child:
+                                  _isLoading
+                                      ? SizedBox(
+                                        height: 20,
+                                        width: 20,
+                                        child: CircularProgressIndicator(
+                                          color: onPrimaryColor, // GANTI
+                                          strokeWidth: 2.0,
+                                        ),
+                                      )
+                                      : Text(
+                                        'Lanjut',
+                                        style: TextStyle(color: onPrimaryColor), // GANTI
                                       ),
-                                    )
-                                    : Text(
-                                      'Lanjut',
-                                      style: TextStyle(color: Colors.white),
-                                    ),
+                            ),
                           ),
                         ),
                         SizedBox(height: 10),
-                        TextButton(
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => RegisterPage(),
-                              ),
-                            );
-                          },
-                          child: Text(
-                            'Belum mempunyai akun? Sign Up',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(color: Colors.blue),
+                        Center(
+                          child: TextButton(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => RegisterPage(),
+                                ),
+                              );
+                            },
+                            // GANTI: Menggunakan styleFrom untuk warna
+                            style: TextButton.styleFrom(
+                              foregroundColor: primaryColor,
+                            ),
+                            child: Text(
+                              'Belum mempunyai akun? Sign Up',
+                              textAlign: TextAlign.center,
+                            ),
                           ),
                         ),
                       ],

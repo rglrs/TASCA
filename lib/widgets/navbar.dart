@@ -148,6 +148,14 @@ class _NavbarState extends State<Navbar> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color shadowColor = Theme.of(context).brightness == Brightness.light
+        ? Colors.black.withOpacity(0.1)
+        : Colors.white.withOpacity(0.05);
+    final Color placeholderColor = Theme.of(context).dividerColor;
+    // ---
+
     return WillPopScope(
       onWillPop: _onWillPop,
       child: Stack(
@@ -156,11 +164,11 @@ class _NavbarState extends State<Navbar> with WidgetsBindingObserver {
               ? Container(
                 padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: cardColor, // GANTI
                   borderRadius: BorderRadius.circular(50),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.1),
+                      color: shadowColor, // GANTI
                       spreadRadius: 1,
                       blurRadius: 10,
                       offset: Offset(0, 3),
@@ -178,14 +186,14 @@ class _NavbarState extends State<Navbar> with WidgetsBindingObserver {
                         children: [
                           Icon(
                             Icons.circle,
-                            color: Colors.grey.shade300,
+                            color: placeholderColor, // GANTI
                             size: 28,
                           ),
                           SizedBox(height: 4),
                           Container(
                             height: 12,
                             width: 30,
-                            color: Colors.grey.shade300,
+                            color: placeholderColor, // GANTI
                           ),
                         ],
                       ),
@@ -198,11 +206,11 @@ class _NavbarState extends State<Navbar> with WidgetsBindingObserver {
                 margin: EdgeInsets.only(bottom: 20),
                 padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: cardColor, // GANTI
                   borderRadius: BorderRadius.circular(50),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.1),
+                      color: shadowColor, // GANTI
                       spreadRadius: 1,
                       blurRadius: 10,
                       offset: Offset(0, 3),
@@ -273,6 +281,11 @@ class NavBarItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color activeColor = Theme.of(context).primaryColor; // Ganti deepPurple
+    final Color inactiveColor = Theme.of(context).hintColor; // Ganti grey
+    // ---
+
     return GestureDetector(
       onTap: onTap,
       child: Column(
@@ -280,14 +293,14 @@ class NavBarItem extends StatelessWidget {
         children: [
           Icon(
             icon,
-            color: isActive ? Colors.deepPurple : Colors.grey,
+            color: isActive ? activeColor : inactiveColor, // GANTI
             size: 28,
           ),
           SizedBox(height: 4),
           Text(
             label,
             style: TextStyle(
-              color: isActive ? Colors.deepPurple : Colors.grey,
+              color: isActive ? activeColor : inactiveColor, // GANTI
               fontSize: 12,
             ),
           ),
@@ -297,7 +310,7 @@ class NavBarItem extends StatelessWidget {
               width: 20,
               height: 2,
               decoration: BoxDecoration(
-                color: Colors.deepPurple,
+                color: activeColor, // GANTI
                 borderRadius: BorderRadius.circular(1),
               ),
             ),

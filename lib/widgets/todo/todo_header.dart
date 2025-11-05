@@ -17,6 +17,18 @@ class TodoHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color errorColor = Theme.of(context).colorScheme.error;
+    final Color iconColor = Theme.of(context).iconTheme.color ?? Colors.black;
+    final Color disabledColor = Theme.of(context).disabledColor;
+    final Color selectionBgColor = primaryColor.withOpacity(0.1);
+    final Color disabledBgColor = Theme.of(context).dividerColor.withOpacity(0.5);
+    final TextStyle? titleStyle = Theme.of(context).textTheme.titleLarge?.copyWith(
+          fontSize: 25,
+        );
+    // ---
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 15.0),
       child: Row(
@@ -27,6 +39,7 @@ class TodoHeader extends StatelessWidget {
             style: GoogleFonts.poppins(
               fontSize: 25,
               fontWeight: FontWeight.bold,
+              color: titleStyle?.color, // GANTI: Menggunakan warna dari tema
             ),
           ),
           Row(
@@ -39,7 +52,7 @@ class TodoHeader extends StatelessWidget {
                     style: GoogleFonts.poppins(
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
-                      color: Theme.of(context).primaryColor,
+                      color: primaryColor, // Tetap menggunakan primaryColor (sudah dari tema)
                     ),
                   ),
                 ),
@@ -50,7 +63,7 @@ class TodoHeader extends StatelessWidget {
                   decoration: BoxDecoration(
                     color:
                         isInSelectionMode
-                            ? const Color(0xFFEEE8F8)
+                            ? selectionBgColor // GANTI
                             : Colors.transparent,
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -59,8 +72,8 @@ class TodoHeader extends StatelessWidget {
                     size: 24,
                     color:
                         isInSelectionMode
-                            ? const Color(0xFF8B7DFA)
-                            : Colors.red,
+                            ? primaryColor // GANTI
+                            : errorColor, // GANTI
                   ),
                 ),
               ),
@@ -72,14 +85,14 @@ class TodoHeader extends StatelessWidget {
                   decoration: BoxDecoration(
                     color:
                         isInSelectionMode
-                            ? Colors.grey.withOpacity(0.1)
+                            ? disabledBgColor // GANTI
                             : Colors.transparent,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Icon(
                     Icons.add,
                     size: 24,
-                    color: isInSelectionMode ? Colors.grey : Colors.black,
+                    color: isInSelectionMode ? disabledColor : iconColor, // GANTI
                   ),
                 ),
               ),

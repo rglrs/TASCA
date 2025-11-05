@@ -66,7 +66,8 @@ class TodoCoachMark {
   void _showCoachMark() {
     _tutorialCoachMark = TutorialCoachMark(
       targets: _createTargets(),
-      colorShadow: Colors.black.withOpacity(0.8),
+      // GANTI: Gunakan shadowColor dari tema
+      colorShadow: Theme.of(context).shadowColor.withOpacity(0.8),
       hideSkip: true, // Sembunyikan tombol skip default
       paddingFocus: 10,
       opacityShadow: 0.8,
@@ -112,6 +113,7 @@ class TodoCoachMark {
                 description: "Ketikkan kata kunci untuk mencari tugas berdasarkan judul atau deskripsi.",
                 icon: Icons.search,
                 onNext: () {
+                  _currentStep = 1; // GANTI
                   controller.next();
                 },
                 onSkip: () {
@@ -119,6 +121,7 @@ class TodoCoachMark {
                 },
                 isFirstStep: true,
                 isLastStep: false,
+                currentStep: 1, // GANTI
               );
             },
           ),
@@ -145,6 +148,7 @@ class TodoCoachMark {
                 description: "Tekan tombol ini untuk masuk ke mode seleksi dan hapus beberapa todo sekaligus.",
                 icon: Icons.delete_outline,
                 onNext: () {
+                  _currentStep = 2; // GANTI
                   controller.next();
                 },
                 onSkip: () {
@@ -152,6 +156,7 @@ class TodoCoachMark {
                 },
                 isFirstStep: false,
                 isLastStep: false,
+                currentStep: 2, // GANTI
               );
             },
           ),
@@ -177,6 +182,7 @@ class TodoCoachMark {
                 description: "Tekan tombol ini untuk membuat kategori todo baru untuk tugas-tugas Anda.",
                 icon: Icons.add,
                 onNext: () {
+                  _currentStep = 3; // GANTI
                   controller.next();
                 },
                 onSkip: () {
@@ -184,6 +190,7 @@ class TodoCoachMark {
                 },
                 isFirstStep: false,
                 isLastStep: true,
+                currentStep: 3, // GANTI
               );
             },
           ),
@@ -205,16 +212,29 @@ class TodoCoachMark {
     required VoidCallback onSkip,
     required bool isFirstStep,
     required bool isLastStep,
+    required int currentStep, // GANTI
   }) {
+    // --- Ambil warna dari Tema ---
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color shadowColor = Theme.of(context).brightness == Brightness.light
+        ? Colors.black.withOpacity(0.1)
+        : Colors.white.withOpacity(0.05);
+    final Color titleColor = Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.87) ?? Colors.black87;
+    final Color subtitleColor = Theme.of(context).hintColor;
+    final Color descriptionColor = Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.7) ?? Colors.black54;
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color progressInactiveColor = Theme.of(context).dividerColor.withOpacity(0.5);
+    // ---
+
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: cardColor, // GANTI
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: shadowColor, // GANTI
             blurRadius: 10,
             spreadRadius: 2,
           ),
@@ -230,12 +250,12 @@ class TodoCoachMark {
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: Theme.of(context).primaryColor.withOpacity(0.1),
+                  color: primaryColor.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(
                   icon,
-                  color: Theme.of(context).primaryColor,
+                  color: primaryColor,
                   size: 24,
                 ),
               ),
@@ -247,7 +267,7 @@ class TodoCoachMark {
                     Text(
                       title,
                       style: GoogleFonts.poppins(
-                        color: Colors.black87,
+                        color: titleColor, // GANTI
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),
@@ -255,7 +275,7 @@ class TodoCoachMark {
                     Text(
                       subtitle,
                       style: GoogleFonts.poppins(
-                        color: Colors.black45,
+                        color: subtitleColor, // GANTI
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                       ),
@@ -277,9 +297,9 @@ class TodoCoachMark {
                   child: Container(
                     margin: const EdgeInsets.symmetric(horizontal: 2),
                     decoration: BoxDecoration(
-                      color: index < (isFirstStep ? 1 : isLastStep ? _totalSteps : 2)
-                          ? Theme.of(context).primaryColor
-                          : Colors.grey.withOpacity(0.3),
+                      color: index < currentStep // GANTI
+                          ? primaryColor
+                          : progressInactiveColor, // GANTI
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -295,7 +315,7 @@ class TodoCoachMark {
               description,
               style: GoogleFonts.poppins(
                 fontSize: 14,
-                color: Colors.black54,
+                color: descriptionColor, // GANTI
                 height: 1.5,
               ),
             ),
@@ -309,7 +329,7 @@ class TodoCoachMark {
               TextButton(
                 onPressed: onSkip,
                 style: TextButton.styleFrom(
-                  foregroundColor: Colors.black45,
+                  foregroundColor: subtitleColor, // GANTI
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   textStyle: GoogleFonts.poppins(
                     fontSize: 14,
@@ -324,7 +344,7 @@ class TodoCoachMark {
               ElevatedButton(
                 onPressed: onNext,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Theme.of(context).primaryColor,
+                  backgroundColor: primaryColor,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   textStyle: GoogleFonts.poppins(

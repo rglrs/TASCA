@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class TodoService {
-  static const String _baseUrl = 'https://api.tascaid.com/api';
+  static const String _baseUrl = 'http://192.168.0.124:8080/api';
 
   // Function untuk debug color - bisa dipanggil dari UI
   static String debugGetColor(int priority) {
@@ -13,12 +13,12 @@ class TodoService {
     debugPrint('DEBUG: Priority $priority should be color $color');
     return color;
   }
-  
+
   // Function untuk test semua priority colors
   static void testAllColors() {
     debugPrint('=== TESTING ALL PRIORITY COLORS ===');
     debugPrint('Priority 0: ${_getColorFromPriority(0)}'); // Should be green
-    debugPrint('Priority 1: ${_getColorFromPriority(1)}'); // Should be yellow  
+    debugPrint('Priority 1: ${_getColorFromPriority(1)}'); // Should be yellow
     debugPrint('Priority 2: ${_getColorFromPriority(2)}'); // Should be red
     debugPrint('=====================================');
   }
@@ -41,11 +41,11 @@ class TodoService {
   static Future<Map<String, String>> _getHeaders() async {
     final token = await _getAuthToken();
     final tokenError = await _validateToken(token);
-    
+
     if (tokenError != null) {
       throw Exception(tokenError);
     }
-    
+
     return {
       'Authorization': 'Bearer $token',
       'Content-Type': 'application/json',
@@ -56,7 +56,7 @@ class TodoService {
   static Future<List<Map<String, dynamic>>> fetchTodos() async {
     try {
       final headers = await _getHeaders();
-      
+
       final response = await http.get(
         Uri.parse('$_baseUrl/todos/'),
         headers: headers,
@@ -72,12 +72,16 @@ class TodoService {
           if (todo['priority'] != null) {
             priority = todo['priority'] as int;
           }
-          
-          debugPrint('Todo ID: ${todo['id']}, Priority: $priority'); // Debug log
-          
+
+          debugPrint(
+            'Todo ID: ${todo['id']}, Priority: $priority',
+          ); // Debug log
+
           String todoColor = _getColorForTodo(todo['id'], priority: priority);
-          debugPrint('Final color for Todo ${todo['id']}: $todoColor'); // Debug final color
-          
+          debugPrint(
+            'Final color for Todo ${todo['id']}: $todoColor',
+          ); // Debug final color
+
           return {
             'id': todo['id'],
             'title': todo['title'] ?? 'Unnamed Todo',
@@ -99,10 +103,14 @@ class TodoService {
   }
 
   // Fetch tasks for a specific todo
-  static Future<List<Map<String, dynamic>>> fetchTasksForTodo(int todoId, String todoTitle, String todoColor) async {
+  static Future<List<Map<String, dynamic>>> fetchTasksForTodo(
+    int todoId,
+    String todoTitle,
+    String todoColor,
+  ) async {
     try {
       final headers = await _getHeaders();
-      
+
       final response = await http.get(
         Uri.parse('$_baseUrl/todos/$todoId/tasks'),
         headers: headers,
@@ -136,23 +144,23 @@ class TodoService {
   // Fetch all tasks across all todos for search functionality
   static Future<List<Map<String, dynamic>>> fetchAllTasks() async {
     List<Map<String, dynamic>> allTasks = [];
-    
+
     try {
       final todos = await fetchTodos();
-      
+
       for (var todo in todos) {
         try {
           final tasks = await fetchTasksForTodo(
-            todo['id'], 
-            todo['title'], 
-            todo['color']
+            todo['id'],
+            todo['title'],
+            todo['color'],
           );
           allTasks.addAll(tasks);
         } catch (e) {
           debugPrint('Error fetching tasks for todo ${todo['id']}: $e');
         }
       }
-      
+
       return allTasks;
     } catch (e) {
       throw Exception('Error fetching all tasks: $e');
@@ -163,7 +171,7 @@ class TodoService {
   static Future<bool> createTodo(Map<String, dynamic> todoData) async {
     try {
       final headers = await _getHeaders();
-      
+
       final response = await http.post(
         Uri.parse('$_baseUrl/todos/'),
         headers: headers,
@@ -187,7 +195,7 @@ class TodoService {
     try {
       final headers = await _getHeaders();
       final client = http.Client();
-      
+
       try {
         final request = http.Request(
           'DELETE',
@@ -207,10 +215,13 @@ class TodoService {
             headers: headers,
           );
 
-          if (alternativeResponse.statusCode >= 200 && alternativeResponse.statusCode < 300) {
+          if (alternativeResponse.statusCode >= 200 &&
+              alternativeResponse.statusCode < 300) {
             return true;
           } else {
-            throw Exception('Failed to delete todo: Status ${response.statusCode}');
+            throw Exception(
+              'Failed to delete todo: Status ${response.statusCode}',
+            );
           }
         }
       } finally {
@@ -221,7 +232,9 @@ class TodoService {
     }
   }
 
-  static Future<Map<String, dynamic>> deleteMultipleTodos(List<int> todoIds) async {
+  static Future<Map<String, dynamic>> deleteMultipleTodos(
+    List<int> todoIds,
+  ) async {
     if (todoIds.isEmpty) {
       return {'success': 0, 'failed': 0, 'failedIds': []};
     }
@@ -252,7 +265,8 @@ class TodoService {
                 headers: headers,
               );
 
-              if (alternativeResponse.statusCode >= 200 && alternativeResponse.statusCode < 300) {
+              if (alternativeResponse.statusCode >= 200 &&
+                  alternativeResponse.statusCode < 300) {
                 successCount++;
               } else {
                 failedIds.add(todoId);
@@ -278,25 +292,33 @@ class TodoService {
 
   // Updated to use priority-based color system
   static String _getColorForTodo(int todoId, {int? priority}) {
-    debugPrint('_getColorForTodo called with todoId: $todoId, priority: $priority'); // Debug log
-    
+    debugPrint(
+      '_getColorForTodo called with todoId: $todoId, priority: $priority',
+    ); // Debug log
+
     // Jika priority tersedia dari API response, gunakan itu
     if (priority != null) {
-      debugPrint('Using priority-based color for priority: $priority'); // Debug log
+      debugPrint(
+        'Using priority-based color for priority: $priority',
+      ); // Debug log
       return _getColorFromPriority(priority);
     }
-    
+
     debugPrint('Priority is null, using fallback color system'); // Debug log
     // Fallback ke sistem lama jika priority tidak tersedia
-    final colors = ["#28A745", "#FFC107", "#FC0101"]; // Hijau, Kuning, Merah (index 0, 1, 2)
+    final colors = [
+      "#28A745",
+      "#FFC107",
+      "#FC0101",
+    ]; // Hijau, Kuning, Merah (index 0, 1, 2)
     return colors[todoId % colors.length];
   }
-  
+
   // Helper function untuk mendapatkan warna berdasarkan priority level
   static String _getColorFromPriority(int priority) {
     debugPrint('Getting color for priority: $priority'); // Debug log
     String color;
-    
+
     // Explicit check untuk priority 0 agar pasti hijau
     if (priority == 0) {
       color = "#28A745"; // HIJAU - Low Priority (Not important + Not urgently)
@@ -309,7 +331,7 @@ class TodoService {
       debugPrint('Unknown priority: $priority, returning grey'); // Debug log
       color = "#808080"; // Abu-abu - Default/Unknown priority
     }
-    
+
     debugPrint('Returning color: $color for priority: $priority'); // Debug log
     return color;
   }

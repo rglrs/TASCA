@@ -21,6 +21,12 @@ class _RatingModalState extends State<RatingModal> {
       context: context,
       barrierDismissible: false,
       builder: (BuildContext context) {
+        // --- Ambil warna dari Tema ---
+        final Color primaryColor = Theme.of(context).primaryColor;
+        final Color onPrimaryColor = Theme.of(context).colorScheme.onPrimary;
+        // ---
+
+        // AlertDialog otomatis pakai tema
         return AlertDialog(
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -43,8 +49,8 @@ class _RatingModalState extends State<RatingModal> {
                   Navigator.of(context).pop();
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF8B7DFA),
-                  foregroundColor: Colors.white,
+                  backgroundColor: primaryColor, // GANTI
+                  foregroundColor: onPrimaryColor, // GANTI
                 ),
                 child: const Text('Tutup'),
               ),
@@ -70,11 +76,20 @@ class _RatingModalState extends State<RatingModal> {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color onPrimaryColor = Theme.of(context).colorScheme.onPrimary;
+    final Color hintColor = Theme.of(context).hintColor;
+    final Color disabledColor = Theme.of(context).disabledColor;
+    final Color disabledBgColor = Theme.of(context).dividerColor.withOpacity(0.5);
+    // ---
+
     // Mendapatkan lebar layar untuk menyesuaikan ukuran dialog
     final screenWidth = MediaQuery.of(context).size.width;
     final starSize = screenWidth < 360 ? 30.0 : 36.0; // Ukuran bintang yang responsif
     
     return Dialog(
+      // Dialog otomatis pakai tema (cardColor)
       insetPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -98,10 +113,10 @@ class _RatingModalState extends State<RatingModal> {
                     },
                     child: Container(
                       padding: const EdgeInsets.all(4),
-                      child: const Icon(
+                      child: Icon( // GANTI
                         Icons.close,
                         size: 20,
-                        color: Colors.grey,
+                        color: hintColor, // GANTI
                       ),
                     ),
                   ),
@@ -126,7 +141,7 @@ class _RatingModalState extends State<RatingModal> {
                     },
                     child: Icon(
                       index < _selectedRating ? Icons.star : Icons.star_border,
-                      color: Colors.amber,
+                      color: Colors.amber, // Biarkan amber untuk rating
                       size: starSize,
                     ),
                   );
@@ -138,9 +153,10 @@ class _RatingModalState extends State<RatingModal> {
                 child: ElevatedButton(
                   onPressed: _canSubmit ? _saveRating : null,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF8B7DFA),
-                    foregroundColor: Colors.white,
-                    disabledBackgroundColor: Colors.grey[300],
+                    backgroundColor: primaryColor, // GANTI
+                    foregroundColor: onPrimaryColor, // GANTI
+                    disabledBackgroundColor: disabledBgColor, // GANTI
+                    disabledForegroundColor: disabledColor, // GANTI
                     padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
                   child: const Text('Kirim Rating'),

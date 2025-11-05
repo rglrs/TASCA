@@ -70,7 +70,8 @@ class NavbarCoachMark {
   void _showCoachMark() {
     _tutorialCoachMark = TutorialCoachMark(
       targets: _createTargets(),
-      colorShadow: Colors.black.withOpacity(0.8),
+      // GANTI: Gunakan shadowColor dari tema
+      colorShadow: Theme.of(context).shadowColor.withOpacity(0.8), 
       hideSkip: true, // Sembunyikan tombol skip default
       paddingFocus: 10,
       opacityShadow: 0.8,
@@ -285,15 +286,26 @@ class NavbarCoachMark {
     required bool isLastStep,
     required int currentStep,  // Parameter tambahan untuk menerima langkah saat ini
   }) {
+    // --- Ambil warna dari Tema ---
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color shadowColor = Theme.of(context).brightness == Brightness.light
+        ? Colors.black.withOpacity(0.1)
+        : Colors.white.withOpacity(0.05);
+    final Color titleColor = Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.87) ?? Colors.black87;
+    final Color subtitleColor = Theme.of(context).hintColor;
+    final Color descriptionColor = Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.7) ?? Colors.black54;
+    final Color primaryColor = Theme.of(context).primaryColor;
+    // ---
+
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: cardColor, // GANTI: Menggunakan cardColor dari tema
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: shadowColor, // GANTI: Menggunakan shadowColor dinamis
             blurRadius: 10,
             spreadRadius: 2,
           ),
@@ -309,12 +321,12 @@ class NavbarCoachMark {
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: Theme.of(context).primaryColor.withOpacity(0.1),
+                  color: primaryColor.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(
                   icon,
-                  color: Theme.of(context).primaryColor,
+                  color: primaryColor,
                   size: 24,
                 ),
               ),
@@ -326,7 +338,7 @@ class NavbarCoachMark {
                     Text(
                       title,
                       style: GoogleFonts.poppins(
-                        color: Colors.black87,
+                        color: titleColor, // GANTI
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),
@@ -334,7 +346,7 @@ class NavbarCoachMark {
                     Text(
                       subtitle,
                       style: GoogleFonts.poppins(
-                        color: Colors.black45,
+                        color: subtitleColor, // GANTI
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                       ),
@@ -357,7 +369,7 @@ class NavbarCoachMark {
                     margin: const EdgeInsets.symmetric(horizontal: 2),
                     decoration: BoxDecoration(
                       color: index < currentStep
-                          ? Theme.of(context).primaryColor
+                          ? primaryColor
                           : Colors.grey.withOpacity(0.3),
                       borderRadius: BorderRadius.circular(2),
                     ),
@@ -374,7 +386,7 @@ class NavbarCoachMark {
               description,
               style: GoogleFonts.poppins(
                 fontSize: 14,
-                color: Colors.black54,
+                color: descriptionColor, // GANTI
                 height: 1.5,
               ),
             ),
@@ -388,7 +400,7 @@ class NavbarCoachMark {
               TextButton(
                 onPressed: onSkip,
                 style: TextButton.styleFrom(
-                  foregroundColor: Colors.black45,
+                  foregroundColor: subtitleColor, // GANTI
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   textStyle: GoogleFonts.poppins(
                     fontSize: 14,
@@ -403,7 +415,7 @@ class NavbarCoachMark {
               ElevatedButton(
                 onPressed: onNext,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Theme.of(context).primaryColor,
+                  backgroundColor: primaryColor,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   textStyle: GoogleFonts.poppins(

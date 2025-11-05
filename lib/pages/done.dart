@@ -120,14 +120,14 @@ class _DonePageState extends State<DonePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F1FE),
+      // GANTI: Scaffold akan otomatis menggunakan scaffoldBackgroundColor dari tema
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF7F1FE),
+        // GANTI: AppBar akan otomatis menggunakan appBarTheme
         centerTitle: true,
         elevation: 0,
         title: const Text(
           'Done',
-          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black),
+          // GANTI: Text akan otomatis menggunakan appBarTheme.titleTextStyle
         ),
       ),
       body: SafeArea(

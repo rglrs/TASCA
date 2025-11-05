@@ -46,6 +46,16 @@ class _TaskDoneBarChartState extends State<TaskDoneBarChart> {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color errorColor = Theme.of(context).colorScheme.error;
+    final Color gridColor = Theme.of(context).dividerColor.withOpacity(0.5);
+    final Color axisTextColor = Theme.of(context).textTheme.bodySmall?.color ?? Colors.black;
+    final Color borderColor = Theme.of(context).hintColor;
+    final Color barColor = Theme.of(context).primaryColor.withOpacity(0.7);
+    final Color inactiveBarColor = Theme.of(context).dividerColor;
+    final Color tooltipTextColor = Colors.white; // Default tooltip bg gelap
+    // ---
+
     if (_isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -55,7 +65,7 @@ class _TaskDoneBarChartState extends State<TaskDoneBarChart> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(_errorMessage!, style: const TextStyle(color: Colors.red)),
+            Text(_errorMessage!, style: TextStyle(color: errorColor)), // GANTI
             ElevatedButton(
               onPressed: _fetchWeeklyTaskStats,
               child: const Text('Retry'),
@@ -69,19 +79,19 @@ class _TaskDoneBarChartState extends State<TaskDoneBarChart> {
       height: 200,
       child: BarChart(
         BarChartData(
-          // Replace the existing barTouchData with this enhanced version
           barTouchData: BarTouchData(
             enabled: true,
             touchTooltipData: BarTouchTooltipData(
               getTooltipItem: (group, groupIndex, rod, rodIndex) {
                 return BarTooltipItem(
                   '${rod.toY.toInt()}', // Convert to int to remove decimal
-                  const TextStyle(
-                    color: Colors.white,
+                  TextStyle( // GANTI (Remove const)
+                    color: tooltipTextColor,
                     fontWeight: FontWeight.bold,
                   ),
                 );
               },
+              // biarkan fl_chart menangani warna background
             ),
           ),
           gridData: FlGridData(
@@ -90,7 +100,7 @@ class _TaskDoneBarChartState extends State<TaskDoneBarChart> {
             horizontalInterval: 2,
             getDrawingHorizontalLine:
                 (value) => FlLine(
-                  color: Colors.grey.shade300,
+                  color: gridColor, // GANTI
                   strokeWidth: 1,
                   dashArray: [5, 5],
                 ),
@@ -115,7 +125,7 @@ class _TaskDoneBarChartState extends State<TaskDoneBarChart> {
                     padding: const EdgeInsets.only(top: 8),
                     child: Text(
                       days[value.toInt()],
-                      style: const TextStyle(fontSize: 10, color: Colors.black),
+                      style: TextStyle(fontSize: 10, color: axisTextColor), // GANTI
                     ),
                   );
                 },
@@ -129,7 +139,7 @@ class _TaskDoneBarChartState extends State<TaskDoneBarChart> {
                   if (value % 2 == 0 && value > 0 && value <= 10) {
                     return Text(
                       value.toInt().toString(),
-                      style: const TextStyle(fontSize: 10, color: Colors.black),
+                      style: TextStyle(fontSize: 10, color: axisTextColor), // GANTI
                     );
                   }
                   return const SizedBox.shrink();
@@ -141,9 +151,9 @@ class _TaskDoneBarChartState extends State<TaskDoneBarChart> {
           ),
           borderData: FlBorderData(
             show: true,
-            border: const Border(
-              bottom: BorderSide(color: Colors.black),
-              left: BorderSide(color: Colors.black),
+            border: Border( // GANTI
+              bottom: BorderSide(color: borderColor),
+              left: BorderSide(color: borderColor),
             ),
           ),
           maxY: 12,
@@ -157,8 +167,8 @@ class _TaskDoneBarChartState extends State<TaskDoneBarChart> {
                   borderRadius: BorderRadius.circular(8),
                   color:
                       _taskDoneData[index] > 0
-                          ? Colors.blue.shade300
-                          : Colors.grey.shade300,
+                          ? barColor // GANTI
+                          : inactiveBarColor, // GANTI
                 ),
               ],
             );
@@ -179,6 +189,7 @@ class WeeklyTaskProgressScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Weekly Task Progress')),
+      // Background akan otomatis mengikuti tema dari Scaffold
       body: Center(child: TaskDoneBarChart(taskService: taskService)),
     );
   }

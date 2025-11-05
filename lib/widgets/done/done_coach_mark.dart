@@ -65,14 +65,22 @@ class DoneCoachMark {
 
   // Method utama untuk membuat dan menampilkan coach mark
   void _showCoachMark() {
-    if ([taskDoneCardKey, focusedCardKey, taskDoneChartKey, focusedChartKey].any((key) => key.currentContext == null)) {
-      debugPrint("Salah satu GlobalKey tidak valid, Done coach mark tidak ditampilkan");
+    if ([
+      taskDoneCardKey,
+      focusedCardKey,
+      taskDoneChartKey,
+      focusedChartKey,
+    ].any((key) => key.currentContext == null)) {
+      debugPrint(
+        "Salah satu GlobalKey tidak valid, Done coach mark tidak ditampilkan",
+      );
       return;
     }
 
     _tutorialCoachMark = TutorialCoachMark(
       targets: _createTargets(),
-      colorShadow: Colors.black.withOpacity(0.8),
+      // Gunakan shadowColor dari tema untuk konsistensi
+      colorShadow: Theme.of(context).shadowColor.withOpacity(0.8),
       hideSkip: true,
       paddingFocus: 10,
       opacityShadow: 0.8,
@@ -80,7 +88,9 @@ class DoneCoachMark {
       pulseAnimationDuration: const Duration(milliseconds: 1000),
       onFinish: () {
         _markCoachMarkAsShown();
-        debugPrint("Done coach mark selesai dan ditandai sebagai telah ditampilkan");
+        debugPrint(
+          "Done coach mark selesai dan ditandai sebagai telah ditampilkan",
+        );
       },
       onClickTarget: (target) {
         _currentStep++;
@@ -88,11 +98,15 @@ class DoneCoachMark {
       },
       onClickOverlay: (target) {
         _currentStep++;
-        debugPrint("Overlay clicked, moving to step $_currentStep dari $_totalSteps");
+        debugPrint(
+          "Overlay clicked, moving to step $_currentStep dari $_totalSteps",
+        );
       },
       onSkip: () {
         _markCoachMarkAsShown();
-        debugPrint("Done coach mark dilewati dan ditandai sebagai telah ditampilkan");
+        debugPrint(
+          "Done coach mark dilewati dan ditandai sebagai telah ditampilkan",
+        );
         return true;
       },
     )..show(context: context);
@@ -116,7 +130,8 @@ class DoneCoachMark {
               return _buildModernCoachContent(
                 title: "Task Done Card",
                 subtitle: "Langkah 1 dari $_totalSteps",
-                description: "Kartu ini menunjukkan jumlah tugas yang telah selesai dalam seminggu terakhir.",
+                description:
+                    "Kartu ini menunjukkan jumlah tugas yang telah selesai dalam seminggu terakhir.",
                 icon: Icons.check_circle,
                 onNext: () {
                   _currentStep++;
@@ -150,7 +165,8 @@ class DoneCoachMark {
               return _buildModernCoachContent(
                 title: "Focused Card",
                 subtitle: "Langkah 2 dari $_totalSteps",
-                description: "Kartu ini menampilkan total waktu fokus Anda dalam menit selama seminggu terakhir.",
+                description:
+                    "Kartu ini menampilkan total waktu fokus Anda dalam menit selama seminggu terakhir.",
                 icon: Icons.timer,
                 onNext: () {
                   _currentStep++;
@@ -185,7 +201,8 @@ class DoneCoachMark {
               return _buildModernCoachContent(
                 title: "Task Done Chart",
                 subtitle: "Langkah 3 dari $_totalSteps",
-                description: "Grafik ini menunjukkan tugas selesai harian selama seminggu.",
+                description:
+                    "Grafik ini menunjukkan tugas selesai harian selama seminggu.",
                 icon: Icons.bar_chart,
                 onNext: () {
                   _currentStep++;
@@ -219,7 +236,8 @@ class DoneCoachMark {
               return _buildModernCoachContent(
                 title: "Focused Chart",
                 subtitle: "Langkah 4 dari $_totalSteps",
-                description: "Grafik ini menampilkan waktu fokus harian Anda dalam seminggu terakhir.",
+                description:
+                    "Grafik ini menampilkan waktu fokus harian Anda dalam seminggu terakhir.",
                 icon: Icons.show_chart,
                 onNext: () {
                   _currentStep++;
@@ -253,17 +271,36 @@ class DoneCoachMark {
     required bool isFirstStep,
     required bool isLastStep,
   }) {
+    // Ambil warna dari tema
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color shadowColor =
+        Theme.of(context).brightness == Brightness.light
+            ? Colors.black.withOpacity(0.1)
+            : Colors.white.withOpacity(0.05);
+    final Color titleColor =
+        Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.87) ??
+        Colors.black87;
+    final Color subtitleColor = Theme.of(context).hintColor;
+    final Color descriptionColor =
+        Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.7) ??
+        Colors.black54;
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color hintColor = Theme.of(context).hintColor;
+
     return StatefulBuilder(
       builder: (BuildContext context, StateSetter setState) {
         return Container(
-          margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10), // Mengurangi margin vertikal
+          margin: const EdgeInsets.symmetric(
+            horizontal: 20,
+            vertical: 10,
+          ), // Mengurangi margin vertikal
           padding: const EdgeInsets.all(16), // Mengurangi padding
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: cardColor, // Ganti ke cardColor dari tema
             borderRadius: BorderRadius.circular(12), // Mengurangi radius
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.1),
+                color: shadowColor, // Ganti ke shadowColor dinamis
                 blurRadius: 8, // Mengurangi blur
                 spreadRadius: 1, // Mengurangi spread
               ),
@@ -279,12 +316,12 @@ class DoneCoachMark {
                   Container(
                     padding: const EdgeInsets.all(8), // Mengurangi padding icon
                     decoration: BoxDecoration(
-                      color: Theme.of(context).primaryColor.withOpacity(0.1),
+                      color: primaryColor.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Icon(
                       icon,
-                      color: Theme.of(context).primaryColor,
+                      color: primaryColor,
                       size: 20, // Mengurangi ukuran icon
                     ),
                   ),
@@ -296,7 +333,7 @@ class DoneCoachMark {
                         Text(
                           title,
                           style: GoogleFonts.poppins(
-                            color: Colors.black87,
+                            color: titleColor, // Ganti ke titleColor dari tema
                             fontSize: 16, // Mengurangi ukuran font judul
                             fontWeight: FontWeight.bold,
                           ),
@@ -304,7 +341,8 @@ class DoneCoachMark {
                         Text(
                           subtitle,
                           style: GoogleFonts.poppins(
-                            color: Colors.black45,
+                            color:
+                                subtitleColor, // Ganti ke subtitleColor dari tema
                             fontSize: 10, // Mengurangi ukuran font subtitle
                             fontWeight: FontWeight.w500,
                           ),
@@ -317,7 +355,9 @@ class DoneCoachMark {
 
               // Progress indicator dengan animasi
               Container(
-                margin: const EdgeInsets.symmetric(vertical: 12), // Mengurangi margin vertikal
+                margin: const EdgeInsets.symmetric(
+                  vertical: 12,
+                ), // Mengurangi margin vertikal
                 height: 3, // Mengurangi ketebalan progress bar
                 child: Row(
                   children: List.generate(
@@ -329,9 +369,10 @@ class DoneCoachMark {
                           duration: const Duration(milliseconds: 300),
                           curve: Curves.easeInOut,
                           decoration: BoxDecoration(
-                            color: index <= _currentStep
-                                ? Theme.of(context).primaryColor
-                                : Colors.grey.withOpacity(0.3),
+                            color:
+                                index <= _currentStep
+                                    ? primaryColor
+                                    : Colors.grey.withOpacity(0.3),
                             borderRadius: BorderRadius.circular(2),
                           ),
                         ),
@@ -343,12 +384,15 @@ class DoneCoachMark {
 
               // Deskripsi
               Padding(
-                padding: const EdgeInsets.only(bottom: 12.0), // Mengurangi padding bawah
+                padding: const EdgeInsets.only(
+                  bottom: 12.0,
+                ), // Mengurangi padding bawah
                 child: Text(
                   description,
                   style: GoogleFonts.poppins(
                     fontSize: 12, // Mengurangi ukuran font deskripsi
-                    color: Colors.black54,
+                    color:
+                        descriptionColor, // Ganti ke descriptionColor dari tema
                     height: 1.4, // Mengurangi line height
                   ),
                 ),
@@ -364,8 +408,12 @@ class DoneCoachMark {
                       onSkip();
                     },
                     style: TextButton.styleFrom(
-                      foregroundColor: Colors.black45,
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6), // Mengurangi padding tombol
+                      foregroundColor:
+                          hintColor, // Ganti ke hintColor dari tema
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ), // Mengurangi padding tombol
                       textStyle: GoogleFonts.poppins(
                         fontSize: 12, // Mengurangi ukuran font tombol
                         fontWeight: FontWeight.w500,
@@ -374,7 +422,6 @@ class DoneCoachMark {
                     child: const Text('Lewati'),
                   ),
                   const SizedBox(width: 6), // Mengurangi jarak antar tombol
-
                   // Tombol Next atau Finish
                   ElevatedButton(
                     onPressed: () {
@@ -382,16 +429,23 @@ class DoneCoachMark {
                       setState(() {}); // Memaksa pembaruan UI
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Theme.of(context).primaryColor,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6), // Mengurangi padding tombol
+                      backgroundColor: primaryColor,
+                      foregroundColor:
+                          Colors
+                              .white, // Asumsi tombol primary selalu teks putih
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ), // Mengurangi padding tombol
                       textStyle: GoogleFonts.poppins(
                         fontSize: 12, // Mengurangi ukuran font tombol
                         fontWeight: FontWeight.w500,
                       ),
                       elevation: 0,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(6), // Mengurangi radius
+                        borderRadius: BorderRadius.circular(
+                          6,
+                        ), // Mengurangi radius
                       ),
                     ),
                     child: Text(isLastStep ? 'Selesai' : 'Lanjut'),

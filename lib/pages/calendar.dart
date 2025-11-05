@@ -229,6 +229,16 @@ class _CalendarScreenState extends State<CalendarScreen>
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color scaffoldBackgroundColor = Theme.of(context).scaffoldBackgroundColor;
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color shadowColor = Theme.of(context).shadowColor.withOpacity(0.1);
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color textColor = Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black;
+    final Color hintColor = Theme.of(context).hintColor;
+    final Color disabledColor = Theme.of(context).disabledColor;
+    // ---
+
     final days = _getDaysInMonth();
     final monthFormat = DateFormat('MMMM, yyyy');
 
@@ -240,7 +250,7 @@ class _CalendarScreenState extends State<CalendarScreen>
         final isLoading = taskProvider.isLoading;
 
         return Scaffold(
-          backgroundColor: const Color(0xFFF7F1FE),
+          backgroundColor: scaffoldBackgroundColor, // GANTI
           body: SafeArea(
             child: Column(
               children: [
@@ -254,11 +264,11 @@ class _CalendarScreenState extends State<CalendarScreen>
                         child: Container(
                           margin: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: cardColor, // GANTI
                             borderRadius: BorderRadius.circular(20),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.1),
+                                color: shadowColor, // GANTI
                                 blurRadius: 10,
                                 offset: const Offset(0, 5),
                               ),
@@ -309,6 +319,7 @@ class _CalendarScreenState extends State<CalendarScreen>
                                               style: GoogleFonts.poppins(
                                                 fontSize: 18,
                                                 fontWeight: FontWeight.bold,
+                                                color: textColor, // GANTI
                                               ),
                                             ),
 
@@ -328,8 +339,7 @@ class _CalendarScreenState extends State<CalendarScreen>
                                                         AlwaysStoppedAnimation<
                                                           Color
                                                         >(
-                                                          Colors.purple
-                                                              .withOpacity(0.5),
+                                                          primaryColor.withOpacity(0.5), // GANTI
                                                         ),
                                                   ),
                                                 ),
@@ -388,9 +398,9 @@ class _CalendarScreenState extends State<CalendarScreen>
                                               vertical: 4,
                                             ),
                                             decoration: BoxDecoration(
-                                              color: Colors.purple.withOpacity(
+                                              color: primaryColor.withOpacity(
                                                 0.1,
-                                              ),
+                                              ), // GANTI
                                               borderRadius:
                                                   BorderRadius.circular(20),
                                             ),
@@ -400,14 +410,14 @@ class _CalendarScreenState extends State<CalendarScreen>
                                                 Icon(
                                                   Icons.refresh,
                                                   size: 12,
-                                                  color: Colors.purple,
+                                                  color: primaryColor, // GANTI
                                                 ),
                                                 const SizedBox(width: 5),
                                                 Text(
                                                   'Tap to refresh',
                                                   style: GoogleFonts.poppins(
                                                     fontSize: 10,
-                                                    color: Colors.purple,
+                                                    color: primaryColor, // GANTI
                                                   ),
                                                 ),
                                               ],
@@ -443,7 +453,7 @@ class _CalendarScreenState extends State<CalendarScreen>
                                                   style: GoogleFonts.poppins(
                                                     fontSize: 12,
                                                     fontWeight: FontWeight.w500,
-                                                    color: Colors.grey[600],
+                                                    color: hintColor, // GANTI
                                                   ),
                                                 ),
                                               )
@@ -494,7 +504,7 @@ class _CalendarScreenState extends State<CalendarScreen>
                                                 shape: BoxShape.circle,
                                                 color:
                                                     isSelected
-                                                        ? Colors.purple[100]
+                                                        ? primaryColor.withOpacity(0.2) // GANTI
                                                         : null,
                                               ),
                                               child: Column(
@@ -513,12 +523,9 @@ class _CalendarScreenState extends State<CalendarScreen>
                                                       color:
                                                           isCurrentMonth
                                                               ? (isSelected
-                                                                  ? Colors
-                                                                      .purple
-                                                                  : Colors
-                                                                      .black)
-                                                              : Colors
-                                                                  .grey[400],
+                                                                  ? primaryColor // GANTI
+                                                                  : textColor) // GANTI
+                                                              : disabledColor, // GANTI
                                                     ),
                                                   ),
                                                   if (tasksForDay.isNotEmpty)
@@ -531,13 +538,12 @@ class _CalendarScreenState extends State<CalendarScreen>
                                                           width: 4,
                                                           height: 4,
                                                           decoration:
-                                                              const BoxDecoration(
+                                                              BoxDecoration(
                                                                 shape:
                                                                     BoxShape
                                                                         .circle,
                                                                 color:
-                                                                    Colors
-                                                                        .purple,
+                                                                    primaryColor, // GANTI
                                                               ),
                                                         ),
                                                         const SizedBox(
@@ -550,8 +556,7 @@ class _CalendarScreenState extends State<CalendarScreen>
                                                               GoogleFonts.poppins(
                                                                 fontSize: 10,
                                                                 color:
-                                                                    Colors
-                                                                        .purple,
+                                                                    primaryColor, // GANTI
                                                               ),
                                                         ),
                                                       ],
@@ -578,11 +583,11 @@ class _CalendarScreenState extends State<CalendarScreen>
                           key: _tasksListKey,
                           margin: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: cardColor, // GANTI
                             borderRadius: BorderRadius.circular(20),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.1),
+                                color: shadowColor, // GANTI
                                 blurRadius: 10,
                                 offset: const Offset(0, 5),
                               ),
@@ -597,6 +602,7 @@ class _CalendarScreenState extends State<CalendarScreen>
                                   style: GoogleFonts.poppins(
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
+                                    color: textColor, // GANTI
                                   ),
                                 ),
                               ),
@@ -607,7 +613,7 @@ class _CalendarScreenState extends State<CalendarScreen>
                                           child: CircularProgressIndicator(
                                             valueColor:
                                                 AlwaysStoppedAnimation<Color>(
-                                                  Colors.purple,
+                                                  primaryColor, // GANTI
                                                 ),
                                           ),
                                         )
@@ -622,7 +628,7 @@ class _CalendarScreenState extends State<CalendarScreen>
                                                 style: GoogleFonts.poppins(
                                                   fontSize: 18,
                                                   fontWeight: FontWeight.bold,
-                                                  color: Colors.grey,
+                                                  color: hintColor, // GANTI
                                                 ),
                                               ),
                                               const SizedBox(height: 8),
@@ -630,7 +636,7 @@ class _CalendarScreenState extends State<CalendarScreen>
                                                 'Create a new task for this day',
                                                 style: GoogleFonts.poppins(
                                                   fontSize: 14,
-                                                  color: Colors.grey,
+                                                  color: hintColor, // GANTI
                                                 ),
                                               ),
                                             ],
@@ -645,6 +651,7 @@ class _CalendarScreenState extends State<CalendarScreen>
                                             final task = currentDayTasks[index];
                                             return Card(
                                               elevation: 2,
+                                              color: cardColor, // GANTI
                                               margin:
                                                   const EdgeInsets.symmetric(
                                                     vertical: 8,
@@ -663,7 +670,7 @@ class _CalendarScreenState extends State<CalendarScreen>
                                                   color:
                                                       task.isComplete
                                                           ? Colors.green
-                                                          : Colors.grey,
+                                                          : hintColor, // GANTI
                                                 ),
                                                 title: Text(
                                                   task.title,
@@ -672,8 +679,8 @@ class _CalendarScreenState extends State<CalendarScreen>
                                                     fontWeight: FontWeight.w600,
                                                     color:
                                                         task.isComplete
-                                                            ? Colors.grey
-                                                            : Colors.black,
+                                                            ? hintColor // GANTI
+                                                            : textColor, // GANTI
                                                   ),
                                                 ),
                                                 subtitle: Column(
@@ -694,10 +701,8 @@ class _CalendarScreenState extends State<CalendarScreen>
                                                             fontSize: 14,
                                                             color:
                                                                 task.isComplete
-                                                                    ? Colors
-                                                                        .grey
-                                                                    : Colors
-                                                                        .black54,
+                                                                    ? hintColor // GANTI
+                                                                    : hintColor, // GANTI
                                                           ),
                                                         ),
                                                       ),
@@ -748,8 +753,7 @@ class _CalendarScreenState extends State<CalendarScreen>
                                                           style: GoogleFonts.poppins(
                                                             fontSize: 12,
                                                             color:
-                                                                Colors
-                                                                    .grey[600],
+                                                                hintColor, // GANTI
                                                           ),
                                                         ),
                                                       ],

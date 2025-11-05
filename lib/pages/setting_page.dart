@@ -21,6 +21,10 @@ import 'package:tasca_mobile1/widgets/setting/settings_tile.dart';
 import 'package:tasca_mobile1/widgets/setting/logout_tile.dart';
 import 'package:tasca_mobile1/services/notification_service.dart';
 
+// --- Impor untuk Tema ---
+import 'package:tasca_mobile1/theme.dart';
+// ------------------------
+
 enum LoadingState { loading, loaded, error, noInternet }
 
 class UserProfile {
@@ -42,7 +46,7 @@ class UserProfile {
     String pictureUrl = json['picture'] ?? '';
 
     if (pictureUrl.isNotEmpty && !pictureUrl.startsWith('http')) {
-      pictureUrl = 'https://api.tascaid.com/storage/upload/$pictureUrl';
+      pictureUrl = 'http://192.168.0.124:8080/storage/upload/$pictureUrl';
     }
 
     return UserProfile(
@@ -81,6 +85,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       await _getToken();
       await _fetchUserProfile();
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _loadingState = LoadingState.error;
         _errorMessage = e.toString();
@@ -107,6 +112,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _fetchUserProfile() async {
+    if (!mounted) return;
     setState(() {
       _loadingState = LoadingState.loading;
     });
@@ -116,12 +122,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
       try {
         final result = await InternetAddress.lookup('google.com');
         if (result.isEmpty || result[0].rawAddress.isEmpty) {
+          if (!mounted) return;
           setState(() {
             _loadingState = LoadingState.noInternet;
           });
           return;
         }
       } on SocketException catch (_) {
+        if (!mounted) return;
         setState(() {
           _loadingState = LoadingState.noInternet;
         });
@@ -130,18 +138,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
       final response = await http
           .get(
-            Uri.parse('https://api.tascaid.com/api/profile'),
+            Uri.parse('http://192.168.0.124:8080/api/profile'),
             headers: {
               'Authorization': 'Bearer $_token',
               'Content-Type': 'application/json',
             },
           )
           .timeout(
-            Duration(seconds: 10),
+            const Duration(seconds: 10),
             onTimeout: () {
               throw TimeoutException('Koneksi timeout');
             },
           );
+
+      if (!mounted) return;
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> data = json.decode(response.body);
@@ -158,6 +168,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         });
       }
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _loadingState = LoadingState.noInternet;
         _errorMessage = e.toString();
@@ -166,17 +177,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   void _redirectToLogin() {
+    if (!mounted) return;
     SharedPreferences.getInstance().then((prefs) {
       prefs.remove('auth_token');
     });
 
     Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute(builder: (context) => LoginPage()),
+      MaterialPageRoute(builder: (context) => const LoginPage()),
       (route) => false,
     );
   }
 
   Future<void> _logout(BuildContext context) async {
+    if (!mounted) return;
     setState(() {
       _loadingState = LoadingState.loading;
     });
@@ -188,55 +201,49 @@ class _SettingsScreenState extends State<SettingsScreen> {
       );
       await notificationService.unregisterDevice();
 
-      final response = await http.post(
-        Uri.parse('https://api.tascaid.com/api/logout'),
+      await http.post(
+        Uri.parse('http://192.168.0.124:8080/api/logout'),
         headers: {
           'Authorization': 'Bearer $_token',
           'Content-Type': 'application/json',
         },
       );
-
-      // Hapus token bahkan jika permintaan gagal
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.remove('auth_token');
-
-      if (response.statusCode == 200) {
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(builder: (context) => LoginPage()),
-          (Route<dynamic> route) => false,
-        );
-      } else {
-        // Masih hapus device dan lanjutkan ke login page meskipun API logout gagal
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(builder: (context) => LoginPage()),
-          (Route<dynamic> route) => false,
-        );
-      }
     } catch (e) {
-      // Masih hapus token lokal meskipun error
+      // Tangani error, tapi tetap lanjutkan logout
+    } finally {
+      // Hapus token lokal
       final prefs = await SharedPreferences.getInstance();
       await prefs.remove('auth_token');
 
+      if (!mounted) return;
+      // Selalu arahkan ke halaman login
       Navigator.pushAndRemoveUntil(
         context,
-        MaterialPageRoute(builder: (context) => LoginPage()),
+        MaterialPageRoute(builder: (context) => const LoginPage()),
         (Route<dynamic> route) => false,
       );
-    } finally {
-      setState(() {
-        _loadingState = LoadingState.loaded;
-      });
     }
   }
+
+  // --- Fungsi untuk Toggle Tema ---
+  void _toggleTheme(ThemeMode currentMode) async {
+    final newMode =
+        currentMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
+    themeNotifier.value = newMode; // Update notifier
+
+    // Simpan preferensi
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('isDarkMode', newMode == ThemeMode.dark);
+  }
+  // ---------------------------------
 
   Widget _buildContent() {
     switch (_loadingState) {
       case LoadingState.loading:
         return Center(
           child: CircularProgressIndicator(
-            valueColor: AlwaysStoppedAnimation<Color>(Colors.purple),
+            // GANTI: Menggunakan primaryColor dari tema
+            valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor),
           ),
         );
       case LoadingState.noInternet:
@@ -252,8 +259,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Widget _buildSettingsContent() {
-    final subtitleColor = Colors.grey.shade600;
-    final iconColor = Colors.black87;
+    // --- Ambil warna dari Tema ---
+    final subtitleColor = Theme.of(context).hintColor;
+    // Baris yang BENAR:
+    final iconColor = Theme.of(context).iconTheme.color ?? Theme.of(context).hintColor; // GANTI: Fallback ke hintColor
+    final textColor = Theme.of(context).textTheme.bodyLarge?.color;
+    final currentThemeMode = themeNotifier.value; // Dapatkan mode saat ini
+    final primaryColor = Theme.of(context).primaryColor; // GANTI
+    // --------------------------------
 
     return ListView(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -262,11 +275,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ProfileTile(
           userProfile: _userProfile,
           onTap: () async {
-            final result = await Navigator.push(
+            await Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => ProfileScreen()),
+              MaterialPageRoute(builder: (context) => const ProfileScreen()),
             );
-            await _fetchUserProfile();
+            _fetchUserProfile();
           },
         ),
 
@@ -279,14 +292,43 @@ class _SettingsScreenState extends State<SettingsScreen> {
             SettingsTile(
               icon: Icons.timer_outlined,
               title: 'Focus Timer',
-              iconColor: iconColor,
+              iconColor: iconColor, // Gunakan warna tema
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => FocusTimerScreen()),
+                  MaterialPageRoute(builder: (context) => const FocusTimerScreen()),
                 );
               },
             ),
+            // --- Tambahkan Divider ---
+            Divider(
+              height: 1,
+              indent: 16,
+              endIndent: 16,
+              color: subtitleColor.withOpacity(0.5),
+            ),
+            // --- Tambahkan Switch Mode Gelap ---
+            SwitchListTile(
+              secondary: Icon(
+                currentThemeMode == ThemeMode.dark
+                    ? Icons.dark_mode
+                    : Icons.light_mode,
+                color: iconColor, // Gunakan warna tema
+              ),
+              title: Text(
+                'Dark Mode',
+                style: TextStyle(
+                  fontWeight: FontWeight.w500,
+                  color: textColor, // Gunakan warna tema
+                ),
+              ),
+              value: currentThemeMode == ThemeMode.dark,
+              onChanged: (bool value) {
+                _toggleTheme(currentThemeMode);
+              },
+              activeColor: primaryColor, // GANTI
+            ),
+            // ---------------------------------
           ],
         ),
 
@@ -299,7 +341,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             SettingsTile(
               icon: Icons.message_outlined,
               title: 'Send Feedback',
-              iconColor: iconColor,
+              iconColor: iconColor, // Gunakan warna tema
               onTap: () {
                 launch(
                   'https://play.google.com/store/apps/details?id=com.tascaid.app',
@@ -315,7 +357,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             SettingsTile(
               icon: Icons.thumb_up_alt_outlined,
               title: 'Leave Rating',
-              iconColor: iconColor,
+              iconColor: iconColor, // Gunakan warna tema
               onTap: () {
                 context.showRatingModal(username: _userProfile?.username ?? '');
               },
@@ -332,12 +374,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
             SettingsTile(
               icon: Icons.password_outlined,
               title: 'Change Password',
-              iconColor: iconColor,
+              iconColor: iconColor, // Gunakan warna tema
               showTrailing: false,
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => ChangePasswordPage()),
+                  MaterialPageRoute(builder: (context) => const ChangePasswordPage()),
                 );
               },
             ),
@@ -356,35 +398,44 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final backgroundColor = Color(0xFFF0E9F7);
+    // --- Ganti hard-coded color dengan ValueListenableBuilder ---
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: themeNotifier,
+      builder: (context, mode, __) {
+        // Ambil warna dari tema
+        final backgroundColor = Theme.of(context).scaffoldBackgroundColor;
+        final titleColor = Theme.of(context).textTheme.titleLarge?.color;
 
-    return Scaffold(
-      backgroundColor: backgroundColor,
-      body: SafeArea(
-        child: Column(
-          children: [
-            // Status bar and title
-            Padding(
-              padding: const EdgeInsets.only(top: 16.0, bottom: 24.0),
-              child: Center(
-                child: Text(
-                  'Settings',
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black87,
+        return Scaffold(
+          backgroundColor: backgroundColor, // Terapkan warna tema
+          body: SafeArea(
+            child: Column(
+              children: [
+                // Status bar and title
+                Padding(
+                  padding: const EdgeInsets.only(top: 16.0, bottom: 24.0),
+                  child: Center(
+                    child: Text(
+                      'Settings',
+                      style: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                        color: titleColor, // Terapkan warna tema
+                      ),
+                    ),
                   ),
                 ),
-              ),
+
+                // Main content
+                Expanded(child: _buildContent()),
+
+                Navbar(initialActiveIndex: 2),
+              ],
             ),
-
-            // Main content
-            Expanded(child: _buildContent()),
-
-            Navbar(initialActiveIndex: 2),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
+    // -----------------------------------------------------------
   }
 }

@@ -18,6 +18,14 @@ class ProfileImageWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color borderColor = Theme.of(context).dividerColor.withOpacity(0.5);
+    final Color fallbackBgColor = Theme.of(context).dividerColor;
+    final Color fallbackIconColor = Theme.of(context).hintColor.withOpacity(0.7);
+    final Color editTextColor = Theme.of(context).hintColor;
+    // ---
+
     return Center(
       child: Column(
         children: [
@@ -35,10 +43,10 @@ class ProfileImageWidget extends StatelessWidget {
                   width: 80,
                   height: 80,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: cardColor, // GANTI: Menggunakan cardColor
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: Colors.grey.withOpacity(0.5),
+                      color: borderColor, // GANTI: Menggunakan borderColor
                     ),
                   ),
                 ),
@@ -69,13 +77,13 @@ class ProfileImageWidget extends StatelessWidget {
                                 return Container(
                                   width: 60,
                                   height: 60,
-                                  decoration: const BoxDecoration(
-                                    color: Colors.grey,
+                                  decoration: BoxDecoration( // GANTI
+                                    color: fallbackBgColor, // GANTI
                                     shape: BoxShape.circle,
                                   ),
-                                  child: const Icon(
+                                  child: Icon( // GANTI
                                     Icons.person,
-                                    color: Colors.white,
+                                    color: fallbackIconColor, // GANTI
                                     size: 38,
                                   ),
                                 );
@@ -104,13 +112,13 @@ class ProfileImageWidget extends StatelessWidget {
                         : Container(
                             width: 60,
                             height: 60,
-                            decoration: const BoxDecoration(
-                              color: Colors.grey,
+                            decoration: BoxDecoration( // GANTI
+                              color: fallbackBgColor, // GANTI
                               shape: BoxShape.circle,
                             ),
-                            child: const Icon(
+                            child: Icon( // GANTI
                               Icons.person,
-                              color: Colors.white,
+                              color: fallbackIconColor, // GANTI
                               size: 38,
                             ),
                           ),
@@ -120,15 +128,15 @@ class ProfileImageWidget extends StatelessWidget {
           const SizedBox(height: 5),
           TextButton.icon(
             onPressed: onEditTap,
-            icon: const Icon(
+            icon: Icon( // GANTI
               Icons.edit,
               size: 14,
-              color: Colors.black54,
+              color: editTextColor, // GANTI
             ),
-            label: const Text(
+            label: Text( // GANTI
               'Edit',
               style: TextStyle(
-                color: Colors.black54,
+                color: editTextColor, // GANTI
                 fontSize: 14,
               ),
             ),

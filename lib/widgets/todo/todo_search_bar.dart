@@ -12,17 +12,25 @@ class TodoSearchBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color hintColor = Theme.of(context).hintColor;
+    // ✅ PERBAIKAN: Tambahkan fallback color (??) jika iconTheme.color null
+    final Color iconColor = Theme.of(context).iconTheme.color ?? hintColor;
+    // ---
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10.0),
       child: TextField(
         controller: controller,
         decoration: InputDecoration(
           hintText: 'Cari Task....',
-          prefixIcon: const Icon(Icons.search),
+          hintStyle: TextStyle(color: hintColor), // GANTI
+          prefixIcon: Icon(Icons.search, color: iconColor), // GANTI
           suffixIcon:
               controller.text.isNotEmpty
                   ? IconButton(
-                    icon: const Icon(Icons.clear),
+                    icon: Icon(Icons.clear, color: iconColor), // GANTI
                     onPressed: () {
                       controller.clear();
                       onSearch('');
@@ -34,7 +42,7 @@ class TodoSearchBar extends StatelessWidget {
             borderSide: BorderSide.none,
           ),
           filled: true,
-          fillColor: Colors.white,
+          fillColor: cardColor, // GANTI
         ),
         onChanged: onSearch,
       ),

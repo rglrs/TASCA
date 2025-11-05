@@ -10,6 +10,8 @@ import 'package:tasca_mobile1/providers/task_provider.dart';
 import 'package:tasca_mobile1/services/notification_service.dart';
 // Riverpod
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+// Impor file tema Anda
+import 'package:tasca_mobile1/theme.dart';
 
 class SlidePageRoute extends PageRouteBuilder {
   final Widget page;
@@ -132,6 +134,12 @@ void main() async {
     'c3856067-4248-4f33-9547-198da753f8d4',
   );
 
+  // Muat preferensi tema awal
+  final prefs = await SharedPreferences.getInstance();
+  final isDarkMode =
+      prefs.getBool('isDarkMode') ?? false; // Default ke light mode
+  themeNotifier.value = isDarkMode ? ThemeMode.dark : ThemeMode.light;
+
   runApp(
     ProviderScope(
       child: old_provider.MultiProvider(
@@ -141,11 +149,8 @@ void main() async {
             value: notificationService,
           ),
         ],
-        child: const MaterialApp(
-          debugShowCheckedModeBanner: false,
-          title: 'TASCA',
-          home: StartScreen(),
-        ),
+        // Jalankan MyApp alih-alih MaterialApp langsung
+        child: const MyApp(),
       ),
     ),
   );
@@ -175,16 +180,20 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return old_provider.MultiProvider(
-      providers: [
-        old_provider.ChangeNotifierProvider(create: (_) => TaskProvider()),
-      ],
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        title: 'TASCA',
-        theme: ThemeData(primarySwatch: Colors.blue),
-        home: const StartScreen(),
-      ),
+    // Gunakan ValueListenableBuilder untuk mendengarkan perubahan tema
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: themeNotifier, // Ambil dari theme.dart
+      builder: (_, mode, __) {
+        // Kembalikan MaterialApp dengan pengaturan tema
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'TASCA',
+          theme: lightTheme, // Tema terang dari theme.dart
+          darkTheme: darkTheme, // Tema gelap dari theme.dart
+          themeMode: mode, // Mode saat ini dari notifier
+          home: const StartScreen(),
+        );
+      },
     );
   }
 }

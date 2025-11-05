@@ -17,7 +17,7 @@ class PomodoroService {
       print('Sending Pomodoro Session - Duration: $duration, Timestamp: $timestamp');
 
       final response = await http.post(
-        Uri.parse('https://api.tascaid.com/api/pomodoro/complete'),
+        Uri.parse('http://192.168.0.124:8080/api/pomodoro/complete'),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json',
@@ -49,7 +49,7 @@ class PomodoroService {
       }
 
       final response = await http.get(
-        Uri.parse('https://api.tascaid.com/api/pomodoro/stats/weekly'),
+        Uri.parse('http://192.168.0.124:8080/api/pomodoro/stats/weekly'),
         headers: {'Authorization': 'Bearer $token'},
       );
 

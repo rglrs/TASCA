@@ -23,7 +23,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
 
     try {
       final response = await http.post(
-        Uri.parse('https://api.tascaid.com/api/forgot-password'),
+        Uri.parse('http://192.168.0.124:8080/api/forgot-password'),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
         },
@@ -52,6 +52,16 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color cardColor = Theme.of(context).cardColor;
+    // ✅ PERBAIKAN: Tambahkan fallback color (??) jika iconTheme.color null
+    final Color iconColor = Theme.of(context).iconTheme.color ?? Theme.of(context).hintColor;
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color onPrimaryColor = Theme.of(context).colorScheme.onPrimary;
+    final Color hintColor = Theme.of(context).hintColor;
+    // Scaffold akan otomatis mengambil warna dari scaffoldBackgroundColor tema
+    // ---
+
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -76,7 +86,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
             Expanded(
               child: Container(
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: cardColor, // GANTI
                   borderRadius: BorderRadius.only(
                     topLeft: Radius.circular(30.0),
                     topRight: Radius.circular(30.0),
@@ -95,7 +105,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                         Align(
                           alignment: Alignment.topLeft,
                           child: IconButton(
-                            icon: Icon(Icons.close, color: Colors.black),
+                            icon: Icon(Icons.close, color: iconColor), // GANTI
                             onPressed: () {
                               Navigator.of(context).pop(LoginPage());
                             },
@@ -107,49 +117,63 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                           style: TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
-                            color: Colors.blue[800],
+                            color: primaryColor, // GANTI
                           ),
                         ),
                         SizedBox(height: 5),
-                        Text(
-                          'Enter your registered Email with Tasca and we\'ll send you instructions to change your password',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(color: Colors.grey[600]),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                          child: Text(
+                            'Enter your registered Email with Tasca and we\'ll send you instructions to change your password',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(color: hintColor), // GANTI
+                          ),
                         ),
                         SizedBox(height: 20),
-                        TextField(
-                          controller: emailController,
-                          decoration: InputDecoration(
-                            labelText: 'Enter Email',
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.all(
-                                Radius.circular(12.0),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                          child: TextField(
+                            controller: emailController,
+                            decoration: InputDecoration(
+                              labelText: 'Enter Email',
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.all(
+                                  Radius.circular(12.0),
+                                ),
                               ),
                             ),
                           ),
                         ),
                         SizedBox(height: 20),
-                        SizedBox(
-                          width: double.infinity,
-                          child: ElevatedButton(
-                            onPressed:
-                                _isLoading ? null : _sendPasswordResetEmail,
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.blue,
-                              padding: EdgeInsets.symmetric(vertical: 15),
-                              textStyle: TextStyle(fontSize: 16),
-                            ),
-                            child:
-                                _isLoading
-                                    ? CircularProgressIndicator(
-                                      valueColor: AlwaysStoppedAnimation<Color>(
-                                        Colors.white,
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                          child: SizedBox(
+                            width: double.infinity,
+                            child: ElevatedButton(
+                              onPressed:
+                                  _isLoading ? null : _sendPasswordResetEmail,
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: primaryColor, // GANTI
+                                padding: EdgeInsets.symmetric(vertical: 15),
+                                textStyle: TextStyle(fontSize: 16),
+                              ),
+                              child:
+                                  _isLoading
+                                      ? SizedBox(
+                                        height: 20,
+                                        width: 20,
+                                        child: CircularProgressIndicator(
+                                          valueColor: AlwaysStoppedAnimation<Color>(
+                                            onPrimaryColor, // GANTI
+                                          ),
+                                          strokeWidth: 2.0,
+                                        ),
+                                      )
+                                      : Text(
+                                        'Kirim',
+                                        style: TextStyle(color: onPrimaryColor), // GANTI
                                       ),
-                                    )
-                                    : Text(
-                                      'Kirim',
-                                      style: TextStyle(color: Colors.white),
-                                    ),
+                            ),
                           ),
                         ),
                       ],

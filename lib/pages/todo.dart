@@ -274,6 +274,7 @@ class _TodoPageState extends State<TodoPage> with WidgetsBindingObserver {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      // GANTI: Bottom sheet akan otomatis pakai warna tema
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -382,8 +383,23 @@ class _TodoPageState extends State<TodoPage> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color errorColor = Theme.of(context).colorScheme.error;
+    final Color iconColor = Theme.of(context).iconTheme.color ?? Colors.black;
+    final Color disabledColor = Theme.of(context).disabledColor;
+    final Color selectionBgColor = primaryColor.withOpacity(0.1);
+    final Color disabledBgColor = Theme.of(context).dividerColor.withOpacity(0.5);
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color hintColor = Theme.of(context).hintColor;
+    final Color textColor = Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black;
+    final Color loadingOverlayColor = Theme.of(context).shadowColor.withOpacity(0.5);
+    // ---
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F1FE),
+      // GANTI: Hapus backgroundColor, biarkan Scaffold
+      // backgroundColor: const Color(0xFFF7F1FE),
+      
       // Stack untuk loading screen
       body: Stack(
         children: [
@@ -401,6 +417,7 @@ class _TodoPageState extends State<TodoPage> with WidgetsBindingObserver {
                         style: GoogleFonts.poppins(
                           fontSize: 25,
                           fontWeight: FontWeight.bold,
+                          color: textColor, // GANTI
                         ),
                       ),
                       Row(
@@ -413,7 +430,7 @@ class _TodoPageState extends State<TodoPage> with WidgetsBindingObserver {
                                 style: GoogleFonts.poppins(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w500,
-                                  color: Theme.of(context).primaryColor,
+                                  color: primaryColor, // GANTI
                                 ),
                               ),
                             ),
@@ -424,7 +441,7 @@ class _TodoPageState extends State<TodoPage> with WidgetsBindingObserver {
                               padding: const EdgeInsets.all(8),
                               decoration: BoxDecoration(
                                 color: stateManager.isInSelectionMode
-                                    ? const Color(0xFFEEE8F8)
+                                    ? selectionBgColor // GANTI
                                     : Colors.transparent,
                                 borderRadius: BorderRadius.circular(8),
                               ),
@@ -432,8 +449,8 @@ class _TodoPageState extends State<TodoPage> with WidgetsBindingObserver {
                                 stateManager.isInSelectionMode ? Icons.close : Icons.delete_outline,
                                 size: 24,
                                 color: stateManager.isInSelectionMode
-                                    ? const Color(0xFF8B7DFA)
-                                    : Colors.red,
+                                    ? primaryColor // GANTI
+                                    : errorColor, // GANTI
                               ),
                             ),
                           ),
@@ -445,14 +462,14 @@ class _TodoPageState extends State<TodoPage> with WidgetsBindingObserver {
                               padding: const EdgeInsets.all(8),
                               decoration: BoxDecoration(
                                 color: stateManager.isInSelectionMode
-                                    ? Colors.grey.withOpacity(0.1)
+                                    ? disabledBgColor // GANTI
                                     : Colors.transparent,
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Icon(
                                 Icons.add,
                                 size: 24,
-                                color: stateManager.isInSelectionMode ? Colors.grey : Colors.black,
+                                color: stateManager.isInSelectionMode ? disabledColor : iconColor, // GANTI
                               ),
                             ),
                           ),
@@ -470,10 +487,11 @@ class _TodoPageState extends State<TodoPage> with WidgetsBindingObserver {
                     controller: stateManager.searchController,
                     decoration: InputDecoration(
                       hintText: 'Cari Task....',
-                      prefixIcon: const Icon(Icons.search),
+                      hintStyle: TextStyle(color: hintColor), // GANTI
+                      prefixIcon: Icon(Icons.search, color: iconColor), // GANTI
                       suffixIcon: stateManager.searchController.text.isNotEmpty
                           ? IconButton(
-                              icon: const Icon(Icons.clear),
+                              icon: Icon(Icons.clear, color: iconColor), // GANTI
                               onPressed: () {
                                 stateManager.searchController.clear();
                                 stateManager.searchTasks('', setState);
@@ -485,7 +503,7 @@ class _TodoPageState extends State<TodoPage> with WidgetsBindingObserver {
                         borderSide: BorderSide.none,
                       ),
                       filled: true,
-                      fillColor: Colors.white,
+                      fillColor: cardColor, // GANTI
                     ),
                     onChanged: (value) {
                       stateManager.searchTasks(value, setState);
@@ -560,12 +578,12 @@ class _TodoPageState extends State<TodoPage> with WidgetsBindingObserver {
           if (_isDeleting)
             Positioned.fill(
               child: Container(
-                color: Colors.black.withOpacity(0.5),
+                color: loadingOverlayColor, // GANTI
                 child: Center(
                   child: Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: cardColor, // GANTI
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Column(
@@ -578,6 +596,7 @@ class _TodoPageState extends State<TodoPage> with WidgetsBindingObserver {
                           style: GoogleFonts.poppins(
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
+                            color: textColor, // GANTI
                           ),
                         ),
                       ],

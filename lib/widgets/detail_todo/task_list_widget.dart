@@ -27,6 +27,19 @@ class TaskListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color shadowColor = Theme.of(context).shadowColor.withOpacity(0.05);
+    final Color hintColor = Theme.of(context).hintColor;
+    final Color errorColor = Theme.of(context).colorScheme.error;
+    final Color onErrorColor = Theme.of(context).colorScheme.onError;
+    final Color completedColor = Colors.green; // Tetap hijau untuk status "selesai"
+    final Color disabledCardColor = Theme.of(context).dividerColor.withOpacity(0.3);
+    final Color textColor = Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black;
+    final Color textDisabledColor = Theme.of(context).disabledColor;
+    final Color borderColor = Theme.of(context).dividerColor;
+    // ---
+
     if (isLoading) {
       return const Center(child: CircularProgressIndicator());
     } else if (errorMessage != null) {
@@ -39,11 +52,11 @@ class TaskListWidget extends StatelessWidget {
           width: double.infinity,
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: cardColor, // GANTI
             borderRadius: BorderRadius.circular(10),
             boxShadow: [
               BoxShadow(
-                color: Colors.grey.shade200,
+                color: shadowColor, // GANTI
                 blurRadius: 5,
                 offset: const Offset(0, 2),
               ),
@@ -51,11 +64,11 @@ class TaskListWidget extends StatelessWidget {
           ),
           child: Row(
             children: [
-              const Icon(Icons.add, color: Colors.grey),
+              Icon(Icons.add, color: hintColor), // GANTI
               const SizedBox(width: 10),
-              const Text(
+              Text(
                 'Add New Task...',
-                style: TextStyle(color: Colors.grey),
+                style: TextStyle(color: hintColor), // GANTI
               ),
             ],
           ),
@@ -77,21 +90,21 @@ class TaskListWidget extends StatelessWidget {
                   alignment: Alignment.centerRight,
                   padding: const EdgeInsets.only(right: 20.0),
                   decoration: BoxDecoration(
-                    color: TaskUtils.getDeleteBackgroundColor(),
+                    color: errorColor, // GANTI
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.delete,
-                        color: Colors.white,
+                        color: onErrorColor, // GANTI
                       ),
                       const SizedBox(height: 4),
-                      const Text(
+                      Text(
                         'Delete',
                         style: TextStyle(
-                          color: Colors.white,
+                          color: onErrorColor, // GANTI
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -103,6 +116,7 @@ class TaskListWidget extends StatelessWidget {
                   await showDialog(
                     context: context,
                     builder: (BuildContext context) {
+                      // AlertDialog otomatis pakai tema
                       return AlertDialog(
                         title: const Text('Hapus Task'),
                         content: const Text(
@@ -117,9 +131,9 @@ class TaskListWidget extends StatelessWidget {
                             },
                           ),
                           TextButton(
-                            child: const Text(
+                            child: Text(
                               'Hapus',
-                              style: TextStyle(color: Colors.red),
+                              style: TextStyle(color: errorColor), // GANTI
                             ),
                             onPressed: () {
                               confirmDelete = true;
@@ -140,11 +154,11 @@ class TaskListWidget extends StatelessWidget {
                   child: Container(
                     margin: const EdgeInsets.only(bottom: 8),
                     decoration: BoxDecoration(
-                      color: task['is_complete'] ? Colors.grey.shade100 : Colors.white,
+                      color: task['is_complete'] ? disabledCardColor : cardColor, // GANTI
                       borderRadius: BorderRadius.circular(10),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.grey.shade200,
+                          color: shadowColor, // GANTI
                           blurRadius: 5,
                           offset: const Offset(0, 2),
                         ),
@@ -163,19 +177,19 @@ class TaskListWidget extends StatelessWidget {
                                 shape: BoxShape.circle,
                                 border: Border.all(
                                   color: task['is_complete']
-                                      ? Colors.green
-                                      : Colors.grey.shade300,
+                                      ? completedColor // GANTI
+                                      : borderColor, // GANTI
                                   width: 2,
                                 ),
                                 color: task['is_complete']
-                                    ? Colors.green.withOpacity(0.2)
+                                    ? completedColor.withOpacity(0.2) // GANTI
                                     : Colors.transparent,
                               ),
                               child: task['is_complete']
-                                  ? const Center(
+                                  ? Center(
                                       child: Icon(
                                         Icons.check,
-                                        color: Colors.green,
+                                        color: completedColor, // GANTI
                                         size: 16,
                                       ),
                                     )
@@ -197,7 +211,7 @@ class TaskListWidget extends StatelessWidget {
                                   style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w500,
-                                    color: task['is_complete'] ? Colors.grey : Colors.black,
+                                    color: task['is_complete'] ? textDisabledColor : textColor, // GANTI
                                   ),
                                 ),
                                 if (task['description'] != null &&
@@ -208,8 +222,8 @@ class TaskListWidget extends StatelessWidget {
                                       task['description'],
                                       style: TextStyle(
                                         color: task['is_complete']
-                                            ? Colors.grey.shade500
-                                            : Colors.grey.shade600,
+                                            ? textDisabledColor // GANTI
+                                            : hintColor, // GANTI
                                         fontSize: 12,
                                       ),
                                     ),
@@ -223,6 +237,7 @@ class TaskListWidget extends StatelessWidget {
                                         vertical: 4,
                                       ),
                                       decoration: BoxDecoration(
+                                        // TaskUtils.getPriorityColor BUKAN bagian dari UI Shell, biarkan.
                                         color: TaskUtils.getPriorityColor(task['priority'] ?? 0),
                                         borderRadius: BorderRadius.circular(20),
                                       ),
@@ -243,6 +258,7 @@ class TaskListWidget extends StatelessWidget {
                                           vertical: 4,
                                         ),
                                         decoration: BoxDecoration(
+                                          // TaskUtils.getDeadlineColor BUKAN bagian dari UI Shell, biarkan.
                                           color: TaskUtils.getDeadlineColor(task['deadline']),
                                           borderRadius: BorderRadius.circular(20),
                                         ),
@@ -275,11 +291,11 @@ class TaskListWidget extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: cardColor, // GANTI
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.grey.shade200,
+                    color: shadowColor, // GANTI
                     blurRadius: 5,
                     offset: const Offset(0, 2),
                   ),
@@ -287,11 +303,11 @@ class TaskListWidget extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.add, color: Colors.grey),
+                  Icon(Icons.add, color: hintColor), // GANTI
                   const SizedBox(width: 10),
-                  const Text(
+                  Text(
                     'Add New Task...',
-                    style: TextStyle(color: Colors.grey),
+                    style: TextStyle(color: hintColor), // GANTI
                   ),
                 ],
               ),

@@ -59,10 +59,11 @@ class _RegisterPageState extends State<RegisterPage> {
 
   // Show error message in SnackBar
   void _showErrorMessage(String message) {
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: Colors.red.shade700,
+        backgroundColor: Theme.of(context).colorScheme.error, // GANTI
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
@@ -376,7 +377,7 @@ class _RegisterPageState extends State<RegisterPage> {
 
     try {
       final response = await http.post(
-        Uri.parse('https://api.tascaid.com/api/register'),
+        Uri.parse('http://192.168.0.124:8080/api/register'),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
         },
@@ -428,6 +429,7 @@ class _RegisterPageState extends State<RegisterPage> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
+        // AlertDialog otomatis pakai tema
         return AlertDialog(
           title: Text(title),
           content: Text(message),
@@ -460,6 +462,13 @@ class _RegisterPageState extends State<RegisterPage> {
     Widget? suffixIcon,
     InputBorder? border,
   }) {
+    // --- Ambil warna dari Tema ---
+    final Color textColor = Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black;
+    final Color dividerColor = Theme.of(context).dividerColor;
+    final Color errorColor = Theme.of(context).colorScheme.error;
+    final Color hintColor = Theme.of(context).hintColor;
+    // ---
+
     final hasError = errorText != null;
 
     final defaultBorder = OutlineInputBorder(
@@ -467,6 +476,7 @@ class _RegisterPageState extends State<RegisterPage> {
           border != null
               ? (border as OutlineInputBorder).borderRadius
               : BorderRadius.circular(8),
+      borderSide: BorderSide(color: dividerColor), // GANTI
     );
 
     final errorBorder = OutlineInputBorder(
@@ -474,7 +484,7 @@ class _RegisterPageState extends State<RegisterPage> {
           border != null
               ? (border as OutlineInputBorder).borderRadius
               : BorderRadius.circular(8),
-      borderSide: const BorderSide(color: Colors.red),
+      borderSide: BorderSide(color: errorColor), // GANTI
     );
 
     return Column(
@@ -482,7 +492,7 @@ class _RegisterPageState extends State<RegisterPage> {
       children: [
         Text(
           label,
-          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: textColor), // GANTI
         ),
         const SizedBox(height: 8),
         TextField(
@@ -491,15 +501,17 @@ class _RegisterPageState extends State<RegisterPage> {
           keyboardType: keyboardType,
           decoration: InputDecoration(
             hintText: placeholder,
+            hintStyle: TextStyle(color: hintColor), // GANTI
             border: border ?? defaultBorder,
             contentPadding: const EdgeInsets.symmetric(
               vertical: 12,
               horizontal: 16,
             ),
             errorText: errorText,
-            errorStyle: const TextStyle(color: Colors.red, fontSize: 12),
+            errorStyle: TextStyle(color: errorColor, fontSize: 12), // GANTI
             errorMaxLines: 5,
-            enabledBorder: hasError ? errorBorder : null,
+            enabledBorder: hasError ? errorBorder : defaultBorder, // GANTI
+            focusedBorder: hasError ? errorBorder : null,
             suffixIcon: suffixIcon,
           ),
         ),
@@ -509,8 +521,23 @@ class _RegisterPageState extends State<RegisterPage> {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color scaffoldBackgroundColor = Theme.of(context).scaffoldBackgroundColor;
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color shadowColor = Theme.of(context).shadowColor.withOpacity(0.1);
+    // ✅ PERBAIKAN: Tambahkan fallback color
+    final Color iconColor = Theme.of(context).iconTheme.color ?? Theme.of(context).hintColor;
+    final Color textColor = Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black;
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color onPrimaryColor = Theme.of(context).colorScheme.onPrimary;
+    final Color dividerColor = Theme.of(context).dividerColor;
+    final Color errorColor = Theme.of(context).colorScheme.error;
+    final Color checkboxColor = Theme.of(context).primaryColor;
+    final Color smallTextColor = Theme.of(context).textTheme.bodySmall?.color ?? Colors.black;
+    // ---
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF3E8FF),
+      backgroundColor: scaffoldBackgroundColor, // GANTI
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -532,14 +559,14 @@ class _RegisterPageState extends State<RegisterPage> {
                           (route) => false,
                         );
                       },
-                      child: const Icon(Icons.arrow_back, size: 24),
+                      child: Icon(Icons.arrow_back, size: 24, color: iconColor), // GANTI
                     ),
                   ),
                   const SizedBox(height: 16),
-                  const Text(
+                  Text(
                     'Ternyata akun kamu sudah terdaftar.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 14),
+                    style: TextStyle(fontSize: 14, color: textColor), // GANTI
                   ),
                   GestureDetector(
                     onTap: () {
@@ -548,10 +575,10 @@ class _RegisterPageState extends State<RegisterPage> {
                         MaterialPageRoute(builder: (context) => LoginPage()),
                       );
                     },
-                    child: const Text(
+                    child: Text(
                       'Masuk di sini',
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 14, color: Colors.blue),
+                      style: TextStyle(fontSize: 14, color: primaryColor), // GANTI
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -559,11 +586,11 @@ class _RegisterPageState extends State<RegisterPage> {
                     width: double.infinity,
                     padding: const EdgeInsets.all(16.0),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: cardColor, // GANTI
                       borderRadius: BorderRadius.circular(10),
-                      boxShadow: const [
-                        BoxShadow(
-                          color: Colors.black12,
+                      boxShadow: [
+                        BoxShadow( // GANTI
+                          color: shadowColor,
                           blurRadius: 10,
                           spreadRadius: 2,
                         ),
@@ -597,11 +624,12 @@ class _RegisterPageState extends State<RegisterPage> {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
+                            Text(
                               'Nomor WhatsApp',
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
+                                color: textColor, // GANTI
                               ),
                             ),
                             const SizedBox(height: 8),
@@ -613,31 +641,30 @@ class _RegisterPageState extends State<RegisterPage> {
                                   child: TextField(
                                     decoration: InputDecoration(
                                       hintText: '+62',
-                                      border: const OutlineInputBorder(
+                                      border: OutlineInputBorder( // GANTI
                                         borderRadius: BorderRadius.only(
                                           topLeft: Radius.circular(8),
                                           bottomLeft: Radius.circular(8),
                                         ),
+                                        borderSide: BorderSide(color: dividerColor),
                                       ),
                                       contentPadding:
                                           const EdgeInsets.symmetric(
                                             vertical: 12,
                                             horizontal: 12,
                                           ),
-                                      enabledBorder:
-                                          phoneError != null
-                                              ? const OutlineInputBorder(
-                                                borderRadius: BorderRadius.only(
-                                                  topLeft: Radius.circular(8),
-                                                  bottomLeft: Radius.circular(
-                                                    8,
-                                                  ),
-                                                ),
-                                                borderSide: BorderSide(
-                                                  color: Colors.red,
-                                                ),
-                                              )
-                                              : null,
+                                      enabledBorder: // GANTI
+                                          OutlineInputBorder(
+                                        borderRadius: BorderRadius.only(
+                                          topLeft: Radius.circular(8),
+                                          bottomLeft: Radius.circular(
+                                            8,
+                                          ),
+                                        ),
+                                        borderSide: BorderSide(
+                                          color: phoneError != null ? errorColor : dividerColor,
+                                        ),
+                                      ),
                                     ),
                                     readOnly: true,
                                   ),
@@ -647,11 +674,12 @@ class _RegisterPageState extends State<RegisterPage> {
                                     controller: phoneController,
                                     decoration: InputDecoration(
                                       hintText: '8xx xxxx xxxx',
-                                      border: const OutlineInputBorder(
+                                      border: OutlineInputBorder( // GANTI
                                         borderRadius: BorderRadius.only(
                                           topRight: Radius.circular(8),
                                           bottomRight: Radius.circular(8),
                                         ),
+                                        borderSide: BorderSide(color: dividerColor),
                                       ),
                                       contentPadding:
                                           const EdgeInsets.symmetric(
@@ -659,25 +687,23 @@ class _RegisterPageState extends State<RegisterPage> {
                                             horizontal: 16,
                                           ),
                                       errorText: phoneError,
-                                      errorStyle: const TextStyle(
-                                        color: Colors.red,
+                                      errorStyle: TextStyle(
+                                        color: errorColor, // GANTI
                                         fontSize: 12,
                                       ),
                                       errorMaxLines: 5,
-                                      enabledBorder:
-                                          phoneError != null
-                                              ? const OutlineInputBorder(
-                                                borderRadius: BorderRadius.only(
-                                                  topRight: Radius.circular(8),
-                                                  bottomRight: Radius.circular(
-                                                    8,
-                                                  ),
-                                                ),
-                                                borderSide: BorderSide(
-                                                  color: Colors.red,
-                                                ),
-                                              )
-                                              : null,
+                                      enabledBorder: // GANTI
+                                          OutlineInputBorder(
+                                        borderRadius: BorderRadius.only(
+                                          topRight: Radius.circular(8),
+                                          bottomRight: Radius.circular(
+                                            8,
+                                          ),
+                                        ),
+                                        borderSide: BorderSide(
+                                          color: phoneError != null ? errorColor : dividerColor,
+                                        ),
+                                      ),
                                     ),
                                     keyboardType: TextInputType.phone,
                                   ),
@@ -736,40 +762,41 @@ class _RegisterPageState extends State<RegisterPage> {
                                   _isCheckboxChecked = value!;
                                 });
                               },
+                              activeColor: checkboxColor, // GANTI
                             ),
                             Expanded(
                               child: RichText(
                                 text: TextSpan(
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.black,
+                                    color: smallTextColor, // GANTI
                                   ),
                                   children: [
                                     const TextSpan(text: 'Saya Menyetujui '),
                                     TextSpan(
                                       text: 'Kebijakan Privasi',
-                                      style: const TextStyle(
-                                        color: Colors.blue,
+                                      style: TextStyle(
+                                        color: primaryColor, // GANTI
                                       ),
                                       recognizer:
                                           TapGestureRecognizer()
                                             ..onTap = () {
                                               _launchURL(
-                                                'https://tascaid.com/privacypolicy',
+                                                'http://192.168.0.124:8080/privacypolicy',
                                               );
                                             },
                                     ),
                                     const TextSpan(text: ' serta '),
                                     TextSpan(
                                       text: 'Kondisi dan Ketentuan',
-                                      style: const TextStyle(
-                                        color: Colors.blue,
+                                      style: TextStyle(
+                                        color: primaryColor, // GANTI
                                       ),
                                       recognizer:
                                           TapGestureRecognizer()
                                             ..onTap = () {
                                               _launchURL(
-                                                'https://tascaid.com/terms',
+                                                'http://192.168.0.124:8080/terms',
                                               );
                                             },
                                     ),
@@ -787,7 +814,7 @@ class _RegisterPageState extends State<RegisterPage> {
                             onPressed:
                                 _isLoading ? null : () => _register(context),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.blue,
+                              backgroundColor: primaryColor, // GANTI
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(8),
@@ -795,17 +822,17 @@ class _RegisterPageState extends State<RegisterPage> {
                             ),
                             child:
                                 _isLoading
-                                    ? const SizedBox(
+                                    ? SizedBox(
                                       height: 20,
                                       width: 20,
                                       child: CircularProgressIndicator(
-                                        color: Colors.white,
+                                        color: onPrimaryColor, // GANTI
                                         strokeWidth: 3,
                                       ),
                                     )
-                                    : const Text(
+                                    : Text(
                                       'Daftar',
-                                      style: TextStyle(color: Colors.white),
+                                      style: TextStyle(color: onPrimaryColor), // GANTI
                                     ),
                           ),
                         ),

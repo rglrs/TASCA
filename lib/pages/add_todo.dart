@@ -145,11 +145,21 @@ class _AddTodoPageState extends State<AddTodoPage> {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color hintColor = Theme.of(context).hintColor;
+    final Color errorColor = Theme.of(context).colorScheme.error;
+    final Color textColor = Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black;
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color dividerColor = Theme.of(context).dividerColor;
+    // ---
+
     // Mendapatkan warna saat ini berdasarkan prioritas
     String currentColor = _getColorBasedOnPriority();
     Color displayColor = _getColorFromHex(currentColor);
 
     return Padding(
+      // Padding akan otomatis menggunakan warna tema BottomSheet
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
         left: 16,
@@ -168,8 +178,11 @@ class _AddTodoPageState extends State<AddTodoPage> {
                 controller: _titleController,
                 decoration: InputDecoration(
                   hintText: 'To Do title...',
+                  filled: true, // GANTI
+                  fillColor: cardColor, // GANTI
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
+                    borderSide: BorderSide.none, // GANTI
                   ),
                 ),
                 validator: (value) {
@@ -189,7 +202,7 @@ class _AddTodoPageState extends State<AddTodoPage> {
                     'Priority Color: ',
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: Colors.deepPurple,
+                      color: primaryColor, // GANTI
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -199,7 +212,7 @@ class _AddTodoPageState extends State<AddTodoPage> {
                     decoration: BoxDecoration(
                       color: displayColor,
                       shape: BoxShape.circle,
-                      border: Border.all(color: Colors.grey.shade300),
+                      border: Border.all(color: dividerColor), // GANTI
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -207,7 +220,7 @@ class _AddTodoPageState extends State<AddTodoPage> {
                     _getPriorityDescription(),
                     style: TextStyle(
                       fontSize: 12,
-                      color: Colors.black54,
+                      color: hintColor, // GANTI
                     ),
                   ),
                 ],
@@ -218,7 +231,7 @@ class _AddTodoPageState extends State<AddTodoPage> {
                 'Prioritize',
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: _showValidationError ? Colors.red : Colors.deepPurple,
+                  color: _showValidationError ? errorColor : primaryColor, // GANTI
                 ),
               ),
               const SizedBox(height: 10),
@@ -230,7 +243,9 @@ class _AddTodoPageState extends State<AddTodoPage> {
                     'Urgency',
                     style: TextStyle(
                       fontWeight: FontWeight.w600,
-                      color: _selectedUrgency == null && _showValidationError ? Colors.red : Colors.black,
+                      color: _selectedUrgency == null && _showValidationError 
+                          ? errorColor // GANTI
+                          : textColor, // GANTI
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -274,7 +289,9 @@ class _AddTodoPageState extends State<AddTodoPage> {
                     'Importance',
                     style: TextStyle(
                       fontWeight: FontWeight.w600,
-                      color: _selectedImportance == null && _showValidationError ? Colors.red : Colors.black,
+                      color: _selectedImportance == null && _showValidationError 
+                          ? errorColor // GANTI
+                          : textColor, // GANTI
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -323,7 +340,7 @@ class _AddTodoPageState extends State<AddTodoPage> {
                       child: Text(
                         'Please select both urgency and importance',
                         style: TextStyle(
-                          color: Colors.red,
+                          color: errorColor, // GANTI
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
                         ),
@@ -336,8 +353,8 @@ class _AddTodoPageState extends State<AddTodoPage> {
                 key: _addTaskButtonKey,
                 onPressed: _addTodo,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.deepPurple,
-                  foregroundColor: Colors.white,
+                  backgroundColor: primaryColor, // GANTI
+                  foregroundColor: Theme.of(context).colorScheme.onPrimary, // GANTI
                   padding: EdgeInsets.symmetric(vertical: 15),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
@@ -367,14 +384,21 @@ class _PriorityChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color selectedChipColor = Theme.of(context).primaryColor.withOpacity(0.12);
+    final Color unselectedChipColor = Theme.of(context).dividerColor.withOpacity(0.6);
+    final Color selectedTextColor = Theme.of(context).primaryColor;
+    final Color unselectedTextColor = Theme.of(context).hintColor;
+    // ---
+
     return ChoiceChip(
       label: Text(label),
       selected: isSelected,
       onSelected: (_) => onSelected(),
-      selectedColor: Colors.deepPurple.shade100,
-      backgroundColor: Colors.grey.shade200,
+      selectedColor: selectedChipColor, // GANTI
+      backgroundColor: unselectedChipColor, // GANTI
       labelStyle: TextStyle(
-        color: isSelected ? Colors.deepPurple : Colors.black54,
+        color: isSelected ? selectedTextColor : unselectedTextColor, // GANTI
       ),
     );
   }

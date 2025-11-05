@@ -55,6 +55,15 @@ class _FocusLineChartState extends State<FocusLineChart> {
 
   @override
   Widget build(BuildContext context) {
+    // Ambil warna dari tema
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color errorColor = Theme.of(context).colorScheme.error;
+    final Color textColor = Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black;
+    final Color hintColor = Theme.of(context).hintColor;
+    final Color gridColor = Theme.of(context).dividerColor.withOpacity(0.5);
+    // final Color tooltipBgColor = Colors.black.withOpacity(0.8); // Dihapus
+    final Color tooltipTextColor = Colors.white; // fl_chart default biasanya putih di bg gelap
+
     // Calculate max Y value dynamically
     final double maxYValue =
         _focusDurations.isEmpty
@@ -70,7 +79,10 @@ class _FocusLineChartState extends State<FocusLineChart> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(_errorMessage!, style: const TextStyle(color: Colors.red)),
+            Text(
+              _errorMessage!, 
+              style: TextStyle(color: errorColor) // GANTI: Warna error dari tema
+            ),
             ElevatedButton(
               onPressed: _fetchWeeklyStats,
               child: const Text('Retry'),
@@ -95,13 +107,14 @@ class _FocusLineChartState extends State<FocusLineChart> {
                   // Format value as integer without decimal places
                   return LineTooltipItem(
                     '${barSpot.y.toInt()}',
-                    const TextStyle(
-                      color: Colors.white,
+                    TextStyle(
+                      color: tooltipTextColor, // Biarkan putih, krn bg default gelap
                       fontWeight: FontWeight.bold,
                     ),
                   );
                 }).toList();
               },
+              // ✅✅✅ PERBAIKAN: Parameter 'tooltipBgColor' dan 'tooltipColor' DIHAPUS
             ),
             handleBuiltInTouches: true,
           ),
@@ -111,7 +124,7 @@ class _FocusLineChartState extends State<FocusLineChart> {
             drawHorizontalLine: true,
             horizontalInterval: 8,
             getDrawingHorizontalLine: (value) => FlLine(
-              color: Colors.grey.shade300,
+              color: gridColor, // GANTI: Warna grid dari tema
               strokeWidth: 1,
               dashArray: [5, 5],
             ),
@@ -129,7 +142,7 @@ class _FocusLineChartState extends State<FocusLineChart> {
                       padding: const EdgeInsets.only(top: 8),
                       child: Text(
                         days[value.toInt()],
-                        style: const TextStyle(fontSize: 10, color: Colors.black),
+                        style: TextStyle(fontSize: 10, color: textColor), // GANTI: Warna teks dari tema
                       ),
                     );
                   }
@@ -148,7 +161,7 @@ class _FocusLineChartState extends State<FocusLineChart> {
                       padding: const EdgeInsets.only(right: 4),
                       child: Text(
                         value.toInt().toString(),
-                        style: const TextStyle(fontSize: 10, color: Colors.black),
+                        style: TextStyle(fontSize: 10, color: textColor), // GANTI: Warna teks dari tema
                         textAlign: TextAlign.left,
                       ),
                     );
@@ -162,9 +175,9 @@ class _FocusLineChartState extends State<FocusLineChart> {
           ),
           borderData: FlBorderData(
             show: true,
-            border: const Border(
-              left: BorderSide(color: Colors.black, width: 1),
-              bottom: BorderSide(color: Colors.black, width: 1),
+            border: Border(
+              left: BorderSide(color: hintColor, width: 1), // GANTI: Warna border dari tema
+              bottom: BorderSide(color: hintColor, width: 1), // GANTI: Warna border dari tema
             ),
           ),
           lineBarsData: [
@@ -184,12 +197,12 @@ class _FocusLineChartState extends State<FocusLineChart> {
                 getDotPainter: (spot, percent, barData, index) {
                   return FlDotCirclePainter(
                     radius: 4,
-                    color: Colors.red,
+                    color: errorColor, // GANTI: Warna error (merah) dari tema
                     strokeWidth: 0,
                   );
                 },
               ),
-              color: Colors.red,
+              color: errorColor, // GANTI: Warna error (merah) dari tema
               barWidth: 1,
             ),
           ],
@@ -209,6 +222,7 @@ class WeeklyFocusScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Weekly Focus')),
+      // Background akan otomatis mengikuti tema dari Scaffold
       body: Center(child: FocusLineChart(pomodoroService: pomodoroService)),
     );
   }

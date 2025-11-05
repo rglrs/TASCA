@@ -71,13 +71,24 @@ class _FocusTimerScreenState extends ConsumerState<FocusTimerScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color hintColor = Theme.of(context).hintColor;
+    final Color textColor = Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black;
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color shadowColor = Theme.of(context).shadowColor.withOpacity(0.1);
+    final Color dividerColor = Theme.of(context).dividerColor;
+    final Color radioBorderColor = Theme.of(context).dividerColor;
+    // ---
+
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        // GANTI: Icon dan Teks akan otomatis mengambil warna dari appBarTheme
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          icon: const Icon(Icons.arrow_back),
           onPressed: () {
             Navigator.pop(context);
           },
@@ -85,7 +96,6 @@ class _FocusTimerScreenState extends ConsumerState<FocusTimerScreen> {
         title: const Text(
           'Focus Timer',
           style: TextStyle(
-            color: Colors.black,
             fontWeight: FontWeight.bold,
             fontSize: 18,
           ),
@@ -93,6 +103,7 @@ class _FocusTimerScreenState extends ConsumerState<FocusTimerScreen> {
         centerTitle: true,
       ),
       body: Container(
+        // Latar belakang biarkan, karena ini adalah gambar kustom
         decoration: const BoxDecoration(
           image: DecorationImage(
             image: AssetImage('images/background.png'),
@@ -103,12 +114,12 @@ class _FocusTimerScreenState extends ConsumerState<FocusTimerScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(height: AppBar().preferredSize.height + 20),
-            const Padding(
+            Padding(
               padding: EdgeInsets.fromLTRB(20, 20, 20, 10),
               child: Text(
                 'Interval',
                 style: TextStyle(
-                  color: Colors.grey,
+                  color: hintColor, // GANTI
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                 ),
@@ -117,11 +128,11 @@ class _FocusTimerScreenState extends ConsumerState<FocusTimerScreen> {
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 20),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.9),
+                color: cardColor.withOpacity(0.9), // GANTI
                 borderRadius: BorderRadius.circular(15),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.grey.withOpacity(0.1),
+                    color: shadowColor, // GANTI
                     spreadRadius: 2,
                     blurRadius: 5,
                     offset: const Offset(0, 3),
@@ -131,13 +142,15 @@ class _FocusTimerScreenState extends ConsumerState<FocusTimerScreen> {
               child: Column(
                 children: [
                   _buildIntervalOption(
+                    context: context, // GANTI: Pass context
                     isSelected: selectedInterval == 0,
                     focusTime: '25 min',
                     relaxTime: '5 min',
                     onTap: () => _saveInterval(0),
                   ),
-                  const Divider(height: 1, thickness: 1),
+                  Divider(height: 1, thickness: 1, color: dividerColor), // GANTI
                   _buildIntervalOption(
+                    context: context, // GANTI: Pass context
                     isSelected: selectedInterval == 1,
                     focusTime: '50 min',
                     relaxTime: '10 min',
@@ -149,16 +162,15 @@ class _FocusTimerScreenState extends ConsumerState<FocusTimerScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 5),
               child: RichText(
-                text: const TextSpan(
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                text: TextSpan(
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: textColor), // GANTI
                   children: [
                     TextSpan(
                       text: '25 minutes',
-                      style: TextStyle(color: Color(0xFFFF9966)),
+                      style: TextStyle(color: primaryColor), // GANTI
                     ),
                     TextSpan(
                       text: ' - Popular Pomodoro technique',
-                      style: TextStyle(color: Colors.black),
                     ),
                   ],
                 ),
@@ -167,16 +179,15 @@ class _FocusTimerScreenState extends ConsumerState<FocusTimerScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 5, 20, 10),
               child: RichText(
-                text: const TextSpan(
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                text: TextSpan(
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: textColor), // GANTI
                   children: [
                     TextSpan(
                       text: '50 minutes',
-                      style: TextStyle(color: Color(0xFFFF9966)),
+                      style: TextStyle(color: primaryColor), // GANTI
                     ),
                     TextSpan(
                       text: ' - Recommended by researchers',
-                      style: TextStyle(color: Colors.black),
                     ),
                   ],
                 ),
@@ -186,10 +197,10 @@ class _FocusTimerScreenState extends ConsumerState<FocusTimerScreen> {
             Center(
               child: Text(
                 'Current session: ${selectedInterval == 0 ? "25/5" : "50/10"} minutes',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: Colors.black,
+                  color: textColor, // GANTI
                 ),
               ),
             ),
@@ -200,7 +211,7 @@ class _FocusTimerScreenState extends ConsumerState<FocusTimerScreen> {
                 style: TextStyle(
                   fontSize: 14,
                   fontStyle: FontStyle.italic,
-                  color: Colors.grey,
+                  color: hintColor, // GANTI
                 ),
               ),
             ),
@@ -211,11 +222,18 @@ class _FocusTimerScreenState extends ConsumerState<FocusTimerScreen> {
   }
 
   Widget _buildIntervalOption({
+    required BuildContext context, // GANTI
     required bool isSelected,
     required String focusTime,
     required String relaxTime,
     required VoidCallback onTap,
   }) {
+    // --- Ambil warna dari Tema ---
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color textColor = Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black;
+    final Color radioBorderColor = Theme.of(context).dividerColor;
+    // ---
+
     return InkWell(
       onTap: onTap,
       child: Padding(
@@ -228,7 +246,7 @@ class _FocusTimerScreenState extends ConsumerState<FocusTimerScreen> {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: isSelected ? Colors.blue : Colors.grey[300]!,
+                  color: isSelected ? primaryColor : radioBorderColor, // GANTI
                   width: 2,
                 ),
               ),
@@ -236,9 +254,9 @@ class _FocusTimerScreenState extends ConsumerState<FocusTimerScreen> {
                   isSelected
                       ? Container(
                         margin: const EdgeInsets.all(2),
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Colors.blue,
+                          color: primaryColor, // GANTI
                         ),
                       )
                       : null,
@@ -246,26 +264,25 @@ class _FocusTimerScreenState extends ConsumerState<FocusTimerScreen> {
             const SizedBox(width: 15),
             RichText(
               text: TextSpan(
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
+                  color: textColor, // GANTI
                 ),
                 children: [
                   TextSpan(
                     text: focusTime,
-                    style: const TextStyle(color: Colors.blue),
+                    style: TextStyle(color: primaryColor), // GANTI
                   ),
                   const TextSpan(
                     text: ' Focus, ',
-                    style: TextStyle(color: Colors.black),
                   ),
                   TextSpan(
                     text: relaxTime,
-                    style: const TextStyle(color: Colors.blue),
+                    style: TextStyle(color: primaryColor), // GANTI
                   ),
                   const TextSpan(
                     text: ' Relax',
-                    style: TextStyle(color: Colors.black),
                   ),
                 ],
               ),

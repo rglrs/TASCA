@@ -18,20 +18,22 @@ class SettingsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textColor = Colors.black87;
-    final subtitleColor = Colors.grey.shade600;
+    // --- Ambil warna dari Tema ---
+    final textColor = Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black87;
+    final subtitleColor = Theme.of(context).hintColor;
+    // ---
 
     return ListTile(
-      leading: Icon(icon, color: iconColor),
+      leading: Icon(icon, color: iconColor), // iconColor sudah di-pass dari setting_page
       title: Text(
         title,
         style: TextStyle(
           fontWeight: FontWeight.w500,
-          color: textColor,
+          color: textColor, // GANTI
         ),
       ),
       trailing: showTrailing
-          ? Icon(Icons.chevron_right, color: subtitleColor)
+          ? Icon(Icons.chevron_right, color: subtitleColor) // GANTI
           : null,
       onTap: onTap,
     );

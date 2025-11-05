@@ -9,13 +9,25 @@ class ChartCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Ambil warna dari tema
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color shadowColor = Theme.of(context).brightness == Brightness.light
+        ? Colors.black12
+        : Colors.white.withOpacity(0.05);
+    final Color titleColor = Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black;
+    final Color dateColor = Theme.of(context).hintColor;
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: cardColor, // GANTI: Menggunakan cardColor dari tema
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
-          BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(2, 2)),
+          BoxShadow(
+            color: shadowColor, // GANTI: Menggunakan shadowColor dinamis
+            blurRadius: 4,
+            offset: Offset(2, 2)
+          ),
         ],
       ),
       child: Column(
@@ -24,9 +36,21 @@ class ChartCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
+              Text(
+                title, 
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: titleColor // GANTI: Menggunakan titleColor dari tema
+                )
+              ),
               if (dateRange != null)
-                Text(dateRange!, style: const TextStyle(color: Colors.black54, fontSize: 12)),
+                Text(
+                  dateRange!, 
+                  style: TextStyle(
+                    color: dateColor, // GANTI: Menggunakan dateColor (hintColor) dari tema
+                    fontSize: 12
+                  )
+                ),
             ],
           ),
           const SizedBox(height: 16),

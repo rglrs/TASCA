@@ -12,20 +12,24 @@ class ProfileTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textColor = Colors.black87;
-    final subtitleColor = Colors.grey.shade600;
+    // --- Ambil warna dari Tema ---
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color textColor = Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black87;
+    final Color subtitleColor = Theme.of(context).hintColor;
+    final Color errorColor = Theme.of(context).colorScheme.error;
+    // ---
 
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: cardColor, // GANTI: Menggunakan cardColor
         borderRadius: BorderRadius.circular(16),
       ),
       child: ListTile(
         leading: CircleAvatar(
-          backgroundColor: Colors.red.withOpacity(0.2),
+          backgroundColor: errorColor.withOpacity(0.2), // GANTI
           child:
               userProfile?.picture == null || userProfile!.picture.isEmpty
-                  ? const Icon(Icons.person, color: Colors.red)
+                  ? Icon(Icons.person, color: errorColor) // GANTI
                   : ClipOval(
                       child: Image.network(
                         userProfile!.picture,
@@ -33,20 +37,20 @@ class ProfileTile extends StatelessWidget {
                         height: 56,
                         fit: BoxFit.cover,
                         errorBuilder: (context, error, stackTrace) {
-                          return Icon(Icons.person, color: Colors.red);
+                          return Icon(Icons.person, color: errorColor); // GANTI
                         },
                       ),
                     ),
         ),
         title: Text(
           userProfile?.name ?? '',
-          style: TextStyle(fontWeight: FontWeight.bold, color: textColor),
+          style: TextStyle(fontWeight: FontWeight.bold, color: textColor), // GANTI
         ),
         subtitle: Text(
           userProfile?.email ?? '',
-          style: TextStyle(color: subtitleColor),
+          style: TextStyle(color: subtitleColor), // GANTI
         ),
-        trailing: Icon(Icons.chevron_right, color: subtitleColor),
+        trailing: Icon(Icons.chevron_right, color: subtitleColor), // GANTI
         onTap: onTap,
       ),
     );

@@ -58,19 +58,28 @@ class _EditTodoScreenState extends State<EditTodoScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color onPrimaryColor = Theme.of(context).colorScheme.onPrimary;
+    final Color errorColor = Theme.of(context).colorScheme.error;
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color textColor = Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black;
+    final Color borderColor = Theme.of(context).dividerColor;
+    // ---
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F1FE),
+      // GANTI: Scaffold akan otomatis menggunakan scaffoldBackgroundColor
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
+        // GANTI: Icon dan Teks akan otomatis menggunakan appBarTheme
         leading: IconButton(
-          icon: const Icon(Icons.close, color: Colors.black),
+          icon: const Icon(Icons.close),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
           'Edit Todo',
           style: GoogleFonts.poppins(
-            color: Colors.black,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -86,6 +95,7 @@ class _EditTodoScreenState extends State<EditTodoScreen> {
               style: GoogleFonts.poppins(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
+                color: textColor, // GANTI
               ),
             ),
             const SizedBox(height: 8),
@@ -96,11 +106,12 @@ class _EditTodoScreenState extends State<EditTodoScreen> {
                 hintStyle: GoogleFonts.poppins(),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
+                  borderSide: BorderSide.none, // GANTI
                 ),
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: cardColor, // GANTI
               ),
-              style: GoogleFonts.poppins(),
+              style: GoogleFonts.poppins(color: textColor), // GANTI
             ),
             const SizedBox(height: 16),
 
@@ -110,6 +121,7 @@ class _EditTodoScreenState extends State<EditTodoScreen> {
               style: GoogleFonts.poppins(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
+                color: textColor, // GANTI
               ),
             ),
             const SizedBox(height: 8),
@@ -126,11 +138,11 @@ class _EditTodoScreenState extends State<EditTodoScreen> {
                     width: 50,
                     height: 50,
                     decoration: BoxDecoration(
-                      color: _getColorFromString(colorString),
+                      color: _getColorFromString(colorString), // Biarkan dinamis (data)
                       shape: BoxShape.circle,
                       border: _selectedColor == colorString
-                          ? Border.all(color: Colors.black, width: 3)
-                          : null,
+                          ? Border.all(color: primaryColor, width: 3) // GANTI
+                          : Border.all(color: borderColor, width: 1), // GANTI
                     ),
                   ),
                 );
@@ -162,13 +174,13 @@ class _EditTodoScreenState extends State<EditTodoScreen> {
                           'Please enter a title',
                           style: GoogleFonts.poppins(),
                         ),
-                        backgroundColor: Colors.red,
+                        backgroundColor: errorColor, // GANTI
                       ),
                     );
                   }
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
+                  backgroundColor: primaryColor, // GANTI
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
@@ -179,7 +191,7 @@ class _EditTodoScreenState extends State<EditTodoScreen> {
                   style: GoogleFonts.poppins(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
-                    color: Colors.white,
+                    color: onPrimaryColor, // GANTI
                   ),
                 ),
               ),

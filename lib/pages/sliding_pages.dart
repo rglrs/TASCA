@@ -160,96 +160,91 @@ class _SlicingScreenState extends State<SlicingScreen> {
   // Features page (first page)
   Widget _buildFeaturesPage(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
+    // --- Ambil warna dari Tema ---
+    final Color textColor = Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black87;
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color onPrimaryColor = Theme.of(context).colorScheme.onPrimary;
+    final Color shadowColor = Theme.of(context).primaryColor.withOpacity(0.3);
+    // ---
     
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFFE8E2FF), // Light purple at top
-              Color(0xFFF5F3FF), // Very light purple at bottom
+      // GANTI: Hapus Container gradient, biarkan Scaffold
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SizedBox(height: screenHeight * 0.07),
+              
+              // Title Text
+              Text(
+                'Done! Combine all the features\nto make your productivity\nexperience easier!',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.poppins(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: textColor, // GANTI
+                ),
+              ),
+              
+              SizedBox(height: screenHeight * 0.06),
+              
+              // Image with all feature chips
+              Expanded(
+                child: Center(
+                  child: Image.asset('images/halaman1.png', width: 280),
+                ),
+              ),
+              
+              // Continue Button with purple shadow
+              Padding(
+                padding: EdgeInsets.only(bottom: screenHeight * 0.05),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    // Shadow circle behind button
+                    Container(
+                      width: 280,
+                      height: 100,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: shadowColor, // GANTI
+                            blurRadius: 80,
+                            spreadRadius: 30,
+                          ),
+                        ],
+                      ),
+                    ),
+                    // Continue Button
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: () => _goToNextPage(context),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: primaryColor, // GANTI
+                          foregroundColor: onPrimaryColor, // GANTI
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          elevation: 5,
+                        ),
+                        child: Text(
+                          'Continue',
+                          style: GoogleFonts.poppins(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ],
-          ),
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                SizedBox(height: screenHeight * 0.07),
-                
-                // Title Text
-                Text(
-                  'Done! Combine all the features\nto make your productivity\nexperience easier!',
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.poppins(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.black87,
-                  ),
-                ),
-                
-                SizedBox(height: screenHeight * 0.06),
-                
-                // Image with all feature chips
-                Expanded(
-                  child: Center(
-                    child: Image.asset('images/halaman1.png', width: 280),
-                  ),
-                ),
-                
-                // Continue Button with purple shadow
-                Padding(
-                  padding: EdgeInsets.only(bottom: screenHeight * 0.05),
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      // Shadow circle behind button
-                      Container(
-                        width: 280,
-                        height: 100,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.purple.withOpacity(0.4),
-                              blurRadius: 80,
-                              spreadRadius: 30,
-                            ),
-                          ],
-                        ),
-                      ),
-                      // Continue Button
-                      SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          onPressed: () => _goToNextPage(context),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blue,
-                            foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            elevation: 5,
-                          ),
-                          child: Text(
-                            'Continue',
-                            style: GoogleFonts.poppins(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
           ),
         ),
       ),
@@ -259,112 +254,108 @@ class _SlicingScreenState extends State<SlicingScreen> {
   // Second page
   Widget _buildNextPage(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
+    // --- Ambil warna dari Tema ---
+    final Color textColor = Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black87;
+    final Color iconColor = Theme.of(context).iconTheme.color ?? Colors.black87;
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color onPrimaryColor = Theme.of(context).colorScheme.onPrimary;
+    final Color shadowColor = Theme.of(context).primaryColor.withOpacity(0.3);
+    // ---
     
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFFE8E2FF), // Light purple at top
-              Color(0xFFF5F3FF), // Very light purple at bottom
+      // GANTI: Hapus Container gradient
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: screenHeight * 0.02),
+              
+              // Back button
+              IconButton(
+                icon: Icon(
+                  Icons.arrow_back_ios,
+                  color: iconColor, // GANTI
+                ),
+                onPressed: () => _goBack(context),
+              ),
+              
+              SizedBox(height: screenHeight * 0.02),
+              
+              // Title Text
+              Center(
+                child: Text(
+                  'Enable your notifications to get\nthe most out of it!',
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.poppins(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: textColor, // GANTI
+                  ),
+                ),
+              ),
+              
+              SizedBox(height: screenHeight * 0.03),
+              
+              // Main image
+              Expanded(
+                child: Center(
+                  child: Image.asset(
+                    'images/halaman2.png',
+                    width: 340,
+                  ),
+                ),
+              ),
+              
+              // Continue Button with shadow
+              Padding(
+                padding: EdgeInsets.only(bottom: screenHeight * 0.04),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    // Shadow circle behind button
+                    Container(
+                      width: 280,
+                      height: 100,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: shadowColor, // GANTI
+                            blurRadius: 80,
+                            spreadRadius: 30,
+                          ),
+                        ],
+                      ),
+                    ),
+                    // Continue Button
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: () => _goToNextPage(context),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: primaryColor, // GANTI
+                          foregroundColor: onPrimaryColor, // GANTI
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          elevation: 5,
+                        ),
+                        child: Text(
+                          'Continue',
+                          style: GoogleFonts.poppins(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ],
-          ),
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(height: screenHeight * 0.02),
-                
-                // Back button
-                IconButton(
-                  icon: const Icon(
-                    Icons.arrow_back_ios,
-                    color: Colors.black87,
-                  ),
-                  onPressed: () => _goBack(context),
-                ),
-                
-                SizedBox(height: screenHeight * 0.02),
-                
-                // Title Text
-                Center(
-                  child: Text(
-                    'Enable your notifications to get\nthe most out of it!',
-                    textAlign: TextAlign.center,
-                    style: GoogleFonts.poppins(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black87,
-                    ),
-                  ),
-                ),
-                
-                SizedBox(height: screenHeight * 0.03),
-                
-                // Main image
-                Expanded(
-                  child: Center(
-                    child: Image.asset(
-                      'images/halaman2.png',
-                      width: 340,
-                    ),
-                  ),
-                ),
-                
-                // Continue Button with shadow
-                Padding(
-                  padding: EdgeInsets.only(bottom: screenHeight * 0.04),
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      // Shadow circle behind button
-                      Container(
-                        width: 280,
-                        height: 100,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.purple.withOpacity(0.4),
-                              blurRadius: 80,
-                              spreadRadius: 30,
-                            ),
-                          ],
-                        ),
-                      ),
-                      // Continue Button
-                      SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          onPressed: () => _goToNextPage(context),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blue,
-                            foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            elevation: 5,
-                          ),
-                          child: Text(
-                            'Continue',
-                            style: GoogleFonts.poppins(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
           ),
         ),
       ),
@@ -374,112 +365,108 @@ class _SlicingScreenState extends State<SlicingScreen> {
   // Third page
   Widget _buildThirdPage(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
+    // --- Ambil warna dari Tema ---
+    final Color textColor = Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black87;
+    final Color iconColor = Theme.of(context).iconTheme.color ?? Colors.black87;
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color onPrimaryColor = Theme.of(context).colorScheme.onPrimary;
+    final Color shadowColor = Theme.of(context).primaryColor.withOpacity(0.3);
+    // ---
     
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFFE8E2FF), // Light purple at top
-              Color(0xFFF5F3FF), // Very light purple at bottom
-            ],
-          ),
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(height: screenHeight * 0.02),
-                
-                // Back button
-                IconButton(
-                  icon: const Icon(
-                    Icons.arrow_back_ios,
-                    color: Colors.black87,
-                  ),
-                  onPressed: () => _goBack(context),
+      // GANTI: Hapus Container gradient
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: screenHeight * 0.02),
+              
+              // Back button
+              IconButton(
+                icon: Icon(
+                  Icons.arrow_back_ios,
+                  color: iconColor, // GANTI
                 ),
-                
-                SizedBox(height: screenHeight * 0.02),
-                
-                // Title Text
-                Center(
-                  child: Text(
-                    'Pomodoro & Relaxation Music\nto learn more effectively & create\ncozy atmosphere',
-                    textAlign: TextAlign.center,
-                    style: GoogleFonts.poppins(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black87,
-                    ),
+                onPressed: () => _goBack(context),
+              ),
+              
+              SizedBox(height: screenHeight * 0.02),
+              
+              // Title Text
+              Center(
+                child: Text(
+                  'Pomodoro & Relaxation Music\nto learn more effectively & create\ncozy atmosphere',
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.poppins(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: textColor, // GANTI
                   ),
                 ),
-                
-                SizedBox(height: screenHeight * 0.03),
-                
-                // Main image
-                Expanded(
-                  child: Center(
-                    child: Image.asset(
-                      'images/halaman3.png',
+              ),
+              
+              SizedBox(height: screenHeight * 0.03),
+              
+              // Main image
+              Expanded(
+                child: Center(
+                  child: Image.asset(
+                    'images/halaman3.png',
+                    width: 280,
+                  ),
+                ),
+              ),
+              
+              // Continue Button with shadow
+              Padding(
+                padding: EdgeInsets.only(bottom: screenHeight * 0.04),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    // Shadow circle behind button
+                    Container(
                       width: 280,
+                      height: 100,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: shadowColor, // GANTI
+                            blurRadius: 80,
+                            spreadRadius: 30,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ),
-                
-                // Continue Button with shadow
-                Padding(
-                  padding: EdgeInsets.only(bottom: screenHeight * 0.04),
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      // Shadow circle behind button
-                      Container(
-                        width: 280,
-                        height: 100,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.purple.withOpacity(0.4),
-                              blurRadius: 80,
-                              spreadRadius: 30,
-                            ),
-                          ],
-                        ),
-                      ),
-                      // Continue Button
-                      SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          onPressed: () => _goToNextPage(context),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blue,
-                            foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            elevation: 5,
+                    // Continue Button
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: () => _goToNextPage(context),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: primaryColor, // GANTI
+                          foregroundColor: onPrimaryColor, // GANTI
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
                           ),
-                          child: Text(
-                            'Continue',
-                            style: GoogleFonts.poppins(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                            ),
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          elevation: 5,
+                        ),
+                        child: Text(
+                          'Continue',
+                          style: GoogleFonts.poppins(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
@@ -489,163 +476,161 @@ class _SlicingScreenState extends State<SlicingScreen> {
   // Fourth page (Welcome page) - FIXED OVERFLOW
   Widget _buildFourthPage(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
+    // --- Ambil warna dari Tema ---
+    final Color iconColor = Theme.of(context).iconTheme.color ?? Colors.black87;
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color shadowColor = Theme.of(context).shadowColor.withOpacity(0.05);
+    final Color textColor = Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black87;
+    final Color hintColor = Theme.of(context).hintColor;
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color onPrimaryColor = Theme.of(context).colorScheme.onPrimary;
+    // ---
     
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFFE8E2FF), // Light purple at top
-              Color(0xFFF5F3FF), // Very light purple at bottom
-            ],
-          ),
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: Column(
-              children: [
-                SizedBox(height: screenHeight * 0.02),
-                
-                // Back button row
-                Row(
-                  children: [
-                    IconButton(
-                      icon: const Icon(
-                        Icons.arrow_back_ios,
-                        color: Colors.black87,
-                      ),
-                      onPressed: () => _goBack(context),
+      // GANTI: Hapus Container gradient
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: Column(
+            children: [
+              SizedBox(height: screenHeight * 0.02),
+              
+              // Back button row
+              Row(
+                children: [
+                  IconButton(
+                    icon: Icon(
+                      Icons.arrow_back_ios,
+                      color: iconColor, // GANTI
+                    ),
+                    onPressed: () => _goBack(context),
+                  ),
+                ],
+              ),
+              
+              // Empty space before image
+              SizedBox(height: screenHeight * 0.04),
+              
+              // Image centered vertically more
+              Expanded(
+                flex: 3,
+                child: Center(
+                  child: Image.asset(
+                    'images/get.png', 
+                    width: 280,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              ),
+              
+              // Welcome Card - positioned more towards the bottom
+              Container(
+                width: double.infinity,
+                margin: EdgeInsets.only(bottom: screenHeight * 0.03),
+                decoration: BoxDecoration(
+                  color: cardColor, // GANTI
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: [
+                    BoxShadow(
+                      color: shadowColor, // GANTI
+                      blurRadius: 10,
+                      spreadRadius: 5,
                     ),
                   ],
                 ),
-                
-                // Empty space before image
-                SizedBox(height: screenHeight * 0.04),
-                
-                // Image centered vertically more
-                Expanded(
-                  flex: 3,
-                  child: Center(
-                    child: Image.asset(
-                      'images/get.png', 
-                      width: 280,
-                      fit: BoxFit.contain,
-                    ),
+                // Using ConstrainedBox to control height without overflow
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight: screenHeight * 0.35, // Limit maximum height
                   ),
-                ),
-                
-                // Welcome Card - positioned more towards the bottom
-                Container(
-                  width: double.infinity,
-                  margin: EdgeInsets.only(bottom: screenHeight * 0.03),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
-                        blurRadius: 10,
-                        spreadRadius: 5,
-                      ),
-                    ],
-                  ),
-                  // Using ConstrainedBox to control height without overflow
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      maxHeight: screenHeight * 0.35, // Limit maximum height
-                    ),
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.all(20.0),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          // Welcome Title
-                          Text(
-                            'Welcome',
-                            textAlign: TextAlign.center,
-                            style: GoogleFonts.poppins(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black87,
-                            ),
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(20.0),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        // Welcome Title
+                        Text(
+                          'Welcome',
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.poppins(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: textColor, // GANTI
                           ),
-                          
-                          const SizedBox(height: 8),
-                          
-                          // Subtitle
-                          Text(
-                            'Making management\nexperience easier.',
-                            textAlign: TextAlign.center,
-                            style: GoogleFonts.poppins(
-                              fontSize: 14,
-                              color: Colors.black54,
-                            ),
+                        ),
+                        
+                        const SizedBox(height: 8),
+                        
+                        // Subtitle
+                        Text(
+                          'Making management\nexperience easier.',
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.poppins(
+                            fontSize: 14,
+                            color: hintColor, // GANTI
                           ),
-                          
-                          const SizedBox(height: 20),
-                          
-                          // Get Started Button
-                          SizedBox(
-                            width: double.infinity,
-                            child: ElevatedButton(
-                              onPressed: () {
-                                // Navigate to the main app screen (register_page.dart)
-                                Navigator.of(context).pushReplacement(
-                                  MaterialPageRoute(
-                                    builder: (context) => RegisterPage(),
-                                  ),
-                                );
-                              },
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF007BFF), // Blue #007BFF
-                                foregroundColor: Colors.white,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(20),
-                                ),
-                                padding: const EdgeInsets.symmetric(vertical: 16),
-                                elevation: 0,
-                              ),
-                              child: Text(
-                                'Get Started',
-                                style: GoogleFonts.poppins(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                          ),
-                          
-                          const SizedBox(height: 16),
-                          
-                          // Sign In link
-                          InkWell(
-                            onTap: () {
-                              // Navigate to sign in page (login_page.dart)
+                        ),
+                        
+                        const SizedBox(height: 20),
+                        
+                        // Get Started Button
+                        SizedBox(
+                          width: double.infinity,
+                          child: ElevatedButton(
+                            onPressed: () {
+                              // Navigate to the main app screen (register_page.dart)
                               Navigator.of(context).pushReplacement(
                                 MaterialPageRoute(
-                                  builder: (context) => LoginPage(),
+                                  builder: (context) => RegisterPage(),
                                 ),
                               );
                             },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: primaryColor, // GANTI
+                              foregroundColor: onPrimaryColor, // GANTI
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              padding: const EdgeInsets.symmetric(vertical: 16),
+                              elevation: 0,
+                            ),
                             child: Text(
-                              'Sign In',
+                              'Get Started',
                               style: GoogleFonts.poppins(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
-                                color: const Color(0xFF3F3CAC), // Purple #3F3CAC
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                        
+                        const SizedBox(height: 16),
+                        
+                        // Sign In link
+                        InkWell(
+                          onTap: () {
+                            // Navigate to sign in page (login_page.dart)
+                            Navigator.of(context).pushReplacement(
+                              MaterialPageRoute(
+                                builder: (context) => LoginPage(),
+                              ),
+                            );
+                          },
+                          child: Text(
+                            'Sign In',
+                            style: GoogleFonts.poppins(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                              color: primaryColor, // GANTI
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

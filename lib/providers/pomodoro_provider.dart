@@ -317,7 +317,7 @@ class PomodoroNotifier extends StateNotifier<PomodoroState> {
         return;
       }
       final response = await http.get(
-        Uri.parse('https://api.tascaid.com/api/tasks/incomplete'),
+        Uri.parse('http://192.168.0.124:8080/api/tasks/incomplete'),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json',

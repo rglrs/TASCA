@@ -159,7 +159,7 @@ class PomodoroNotifier extends StateNotifier<PomodoroState> {
         return;
       }
       final response = await http.get(
-        Uri.parse('https://api.tascaid.com/api/tasks/incomplete'),
+        Uri.parse('http://192.168.0.124:8080/api/tasks/incomplete'),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json',
@@ -404,6 +404,16 @@ class _PomodoroTimerPageState extends ConsumerState<PomodoroTimerPage>
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color onPrimaryColor = Theme.of(context).colorScheme.onPrimary;
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color shadowColor = Theme.of(context).shadowColor.withOpacity(0.26);
+    final Color textColor = Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black;
+    final Color iconColor = Theme.of(context).iconTheme.color ?? Colors.black;
+    final Color progressBgColor = Theme.of(context).dividerColor.withOpacity(0.5);
+    // ---
+
     final timerState = ref.watch(pomodoroProvider);
     final timerNotifier = ref.read(pomodoroProvider.notifier);
 
@@ -417,7 +427,7 @@ class _PomodoroTimerPageState extends ConsumerState<PomodoroTimerPage>
     }
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF3E5F5),
+      // GANTI: Otomatis menggunakan scaffoldBackgroundColor
       body: SafeArea(
         child: Stack(
           children: [
@@ -427,13 +437,13 @@ class _PomodoroTimerPageState extends ConsumerState<PomodoroTimerPage>
                 Column(
                   children: [
                     const SizedBox(height: 20),
-                    const Center(
+                    Center(
                       child: Text(
                         "POMODORO",
                         style: TextStyle(
                           fontSize: 32,
                           fontWeight: FontWeight.bold,
-                          color: Colors.black,
+                          color: textColor, // GANTI
                         ),
                       ),
                     ),
@@ -472,9 +482,9 @@ class _PomodoroTimerPageState extends ConsumerState<PomodoroTimerPage>
                                           : timerState.restDuration)),
                               strokeWidth: 10,
                               valueColor: AlwaysStoppedAnimation<Color>(
-                                Colors.orange,
+                                primaryColor, // GANTI
                               ),
-                              backgroundColor: Colors.white.withOpacity(0.5),
+                              backgroundColor: progressBgColor, // GANTI
                             ),
                           ),
                           Column(
@@ -484,10 +494,10 @@ class _PomodoroTimerPageState extends ConsumerState<PomodoroTimerPage>
                                 timerState.isFocusSession
                                     ? "Stay Focused"
                                     : "Take a Break",
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.black,
+                                  color: textColor, // GANTI
                                 ),
                               ),
                               const SizedBox(height: 2),
@@ -503,7 +513,7 @@ class _PomodoroTimerPageState extends ConsumerState<PomodoroTimerPage>
                                         'images/tomat.png',
                                         width: 24,
                                         height: 24,
-                                        color: Colors.black,
+                                        color: iconColor, // GANTI
                                       ),
                                     ),
                                 ],
@@ -511,10 +521,10 @@ class _PomodoroTimerPageState extends ConsumerState<PomodoroTimerPage>
                               const SizedBox(height: 25),
                               Text(
                                 formatTime(timerState.timeLeft),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 60,
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.black,
+                                  color: textColor, // GANTI
                                 ),
                               ),
                               const SizedBox(height: 10),
@@ -526,6 +536,7 @@ class _PomodoroTimerPageState extends ConsumerState<PomodoroTimerPage>
                                     onTap: () {
                                       showModalBottomSheet(
                                         context: context,
+                                        // Bottom sheet otomatis pakai tema
                                         builder: (context) {
                                           return SingleChildScrollView(
                                             child: SizedBox(
@@ -648,7 +659,7 @@ class _PomodoroTimerPageState extends ConsumerState<PomodoroTimerPage>
                                         timerState.currentSoundTitle,
                                         style: TextStyle(
                                           fontSize: 20,
-                                          color: Colors.black,
+                                          color: textColor, // GANTI
                                         ),
                                       ),
                                     ),
@@ -668,24 +679,24 @@ class _PomodoroTimerPageState extends ConsumerState<PomodoroTimerPage>
                             child: Container(
                               width: 55,
                               height: 55,
-                              decoration: const BoxDecoration(
+                              decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: Colors.white,
+                                color: cardColor, // GANTI
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.black26,
+                                    color: shadowColor, // GANTI
                                     blurRadius: 4,
                                     spreadRadius: 1,
                                   ),
                                 ],
                               ),
                               alignment: Alignment.center,
-                              child: const Text(
+                              child: Text(
                                 "Skip",
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.black,
+                                  color: textColor, // GANTI
                                 ),
                               ),
                             ),
@@ -700,12 +711,12 @@ class _PomodoroTimerPageState extends ConsumerState<PomodoroTimerPage>
                             child: Container(
                               width: 75,
                               height: 75,
-                              decoration: const BoxDecoration(
+                              decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: Colors.orange,
+                                color: primaryColor, // GANTI
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.black26,
+                                    color: shadowColor, // GANTI
                                     blurRadius: 8,
                                     spreadRadius: 1,
                                   ),
@@ -717,7 +728,7 @@ class _PomodoroTimerPageState extends ConsumerState<PomodoroTimerPage>
                                     ? Icons.pause
                                     : Icons.play_arrow,
                                 size: 40,
-                                color: Colors.white,
+                                color: onPrimaryColor, // GANTI
                               ),
                             ),
                           ),
@@ -728,24 +739,24 @@ class _PomodoroTimerPageState extends ConsumerState<PomodoroTimerPage>
                             child: Container(
                               width: 55,
                               height: 55,
-                              decoration: const BoxDecoration(
+                              decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: Colors.white,
+                                color: cardColor, // GANTI
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.black26,
+                                    color: shadowColor, // GANTI
                                     blurRadius: 4,
                                     spreadRadius: 1,
                                   ),
                                 ],
                               ),
                               alignment: Alignment.center,
-                              child: const Text(
+                              child: Text(
                                 "End",
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.black,
+                                  color: textColor, // GANTI
                                 ),
                               ),
                             ),
@@ -770,6 +781,7 @@ class _PomodoroTimerPageState extends ConsumerState<PomodoroTimerPage>
     String label,
     VoidCallback onTap,
   ) {
+    // Teks di dalam bottom sheet akan otomatis menggunakan warna tema
     return GestureDetector(
       onTap: onTap,
       child: Column(
@@ -825,6 +837,11 @@ class _CustomDropdownState extends State<CustomDropdown> {
   }
 
   OverlayEntry _createOverlayEntry() {
+    // --- Ambil warna dari Tema ---
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color onPrimaryColor = Theme.of(context).colorScheme.onPrimary;
+    // ---
+
     RenderBox renderBox = context.findRenderObject() as RenderBox;
     Size size = renderBox.size;
     return OverlayEntry(
@@ -838,7 +855,7 @@ class _CustomDropdownState extends State<CustomDropdown> {
               child: Material(
                 elevation: 4.0,
                 child: Container(
-                  decoration: BoxDecoration(color: Colors.purple),
+                  decoration: BoxDecoration(color: primaryColor), // GANTI
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children:
@@ -852,7 +869,7 @@ class _CustomDropdownState extends State<CustomDropdown> {
                                 child: Text(
                                   'Tidak ada task',
                                   style: TextStyle(
-                                    color: Colors.white.withOpacity(0.7),
+                                    color: onPrimaryColor.withOpacity(0.7), // GANTI
                                     fontStyle: FontStyle.italic,
                                   ),
                                 ),
@@ -871,7 +888,7 @@ class _CustomDropdownState extends State<CustomDropdown> {
                                   ),
                                   child: Text(
                                     task['title'],
-                                    style: TextStyle(color: Colors.white),
+                                    style: TextStyle(color: onPrimaryColor), // GANTI
                                   ),
                                 ),
                               );
@@ -886,6 +903,11 @@ class _CustomDropdownState extends State<CustomDropdown> {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color onPrimaryColor = Theme.of(context).colorScheme.onPrimary;
+    // ---
+
     String displayValue = "Select a Task";
     if (widget.selectedValue != null) {
       final selectedItem = widget.items.firstWhere(
@@ -900,7 +922,7 @@ class _CustomDropdownState extends State<CustomDropdown> {
         onTap: _toggleDropdown,
         child: Container(
           decoration: BoxDecoration(
-            color: Colors.purple,
+            color: primaryColor, // GANTI
             borderRadius: BorderRadius.circular(4.0),
           ),
           padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -910,13 +932,13 @@ class _CustomDropdownState extends State<CustomDropdown> {
               Expanded(
                 child: Text(
                   displayValue,
-                  style: TextStyle(color: Colors.white),
+                  style: TextStyle(color: onPrimaryColor), // GANTI
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
               Icon(
                 _isDropdownOpen ? Icons.arrow_drop_up : Icons.arrow_drop_down,
-                color: Colors.white,
+                color: onPrimaryColor, // GANTI
               ),
             ],
           ),

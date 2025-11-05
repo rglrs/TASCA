@@ -6,7 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:tasca_mobile1/providers/task_provider.dart';
 
 class TaskService {
-  static const String baseUrl = 'https://api.tascaid.com/api';
+  static const String baseUrl = 'http://192.168.0.124:8080/api';
 
   // Helper method to get authentication token
   Future<String> _getToken() async {
@@ -576,7 +576,7 @@ class TaskService {
       }
 
       final response = await http.get(
-        Uri.parse('https://api.tascaid.com/api/tasks/complete'),
+        Uri.parse('http://192.168.0.124:8080/api/tasks/complete'),
         headers: {'Authorization': 'Bearer $token'},
       );
 
@@ -606,7 +606,7 @@ class TaskService {
       }
 
       final response = await http.get(
-        Uri.parse('https://api.tascaid.com/api/tasks/stats'),
+        Uri.parse('http://192.168.0.124:8080/api/tasks/stats'),
         headers: {'Authorization': 'Bearer $token'},
       );
 

@@ -6,6 +6,10 @@ class TodoEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color textColor = Theme.of(context).hintColor;
+    // ---
+
     return SingleChildScrollView(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -23,7 +27,7 @@ class TodoEmptyState extends StatelessWidget {
             style: GoogleFonts.poppins(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: const Color(0xFF6A6A6A),
+              color: textColor, // GANTI
             ),
           ),
           Padding(
@@ -34,7 +38,7 @@ class TodoEmptyState extends StatelessWidget {
               style: GoogleFonts.poppins(
                 fontSize: 14,
                 fontWeight: FontWeight.normal,
-                color: const Color(0xFF6A6A6A),
+                color: textColor, // GANTI
               ),
             ),
           ),

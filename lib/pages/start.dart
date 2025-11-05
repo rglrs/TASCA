@@ -6,23 +6,15 @@ class StartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color shadowColor = Theme.of(context).primaryColor.withOpacity(0.2);
+    // ---
+
     return Scaffold(
+      // GANTI: Scaffold akan otomatis menggunakan scaffoldBackgroundColor dari tema
+      // Container dengan gradient dihapus
       body: Stack(
         children: [
-          // Background gradient
-          Container(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Color(0xFFE8E2FF), // Ungu muda di bagian atas
-                  Color(0xFFF5F3FF), // Ungu sangat muda di bagian bawah
-                ],
-              ),
-            ),
-          ),
-          
           // Purple moon shadow in the top right corner
           Positioned(
             top: -50,
@@ -34,7 +26,7 @@ class StartScreen extends StatelessWidget {
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.purple.withOpacity(0.2),
+                    color: shadowColor, // GANTI
                     blurRadius: 70,
                     spreadRadius: 20,
                   ),
@@ -54,7 +46,7 @@ class StartScreen extends StatelessWidget {
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.purple.withOpacity(0.15),
+                    color: shadowColor.withOpacity(0.15), // GANTI
                     blurRadius: 60,
                     spreadRadius: 15,
                   ),
@@ -92,7 +84,7 @@ class StartScreen extends StatelessWidget {
                               style: GoogleFonts.poppins(
                                 fontSize: 56,
                                 fontWeight: FontWeight.bold,
-                                color: Colors.blue,
+                                color: Colors.blue, // TETAP (Brand color)
                               ),
                             ),
                             Text(
@@ -100,7 +92,7 @@ class StartScreen extends StatelessWidget {
                               style: GoogleFonts.poppins(
                                 fontSize: 56,
                                 fontWeight: FontWeight.bold,
-                                color: Colors.blue,
+                                color: Colors.blue, // TETAP (Brand color)
                               ),
                             ),
                             Text(
@@ -108,7 +100,7 @@ class StartScreen extends StatelessWidget {
                               style: GoogleFonts.poppins(
                                 fontSize: 56,
                                 fontWeight: FontWeight.bold,
-                                color: Colors.green,
+                                color: Colors.green, // TETAP (Brand color)
                               ),
                             ),
                             Text(
@@ -116,7 +108,7 @@ class StartScreen extends StatelessWidget {
                               style: GoogleFonts.poppins(
                                 fontSize: 56,
                                 fontWeight: FontWeight.bold,
-                                color: Colors.orange,
+                                color: Colors.orange, // TETAP (Brand color)
                               ),
                             ),
                             Text(
@@ -124,7 +116,7 @@ class StartScreen extends StatelessWidget {
                               style: GoogleFonts.poppins(
                                 fontSize: 56,
                                 fontWeight: FontWeight.bold,
-                                color: Colors.orange,
+                                color: Colors.orange, // TETAP (Brand color)
                               ),
                             ),
                           ],

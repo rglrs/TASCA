@@ -102,6 +102,7 @@ class _AddTaskPageState extends State<AddTaskPage> {
   void _showPriorityBottomSheet() {
     showModalBottomSheet(
       context: context,
+      // Bottom sheet akan otomatis menggunakan warna tema
       builder: (BuildContext context) {
         return SafeArea(
           child: Column(
@@ -180,6 +181,7 @@ class _AddTaskPageState extends State<AddTaskPage> {
       initialDate: initialDate,
       firstDate: firstDate,
       lastDate: DateTime(2101),
+      // DatePicker akan otomatis menggunakan tema
     );
 
     if (picked != null && picked != _selectedDate) {
@@ -193,6 +195,7 @@ class _AddTaskPageState extends State<AddTaskPage> {
     final TimeOfDay? picked = await showTimePicker(
       context: context,
       initialTime: _selectedTime ?? TimeOfDay.now(),
+      // TimePicker akan otomatis menggunakan tema
     );
     if (picked != null && picked != _selectedTime) {
       setState(() {
@@ -381,20 +384,32 @@ class _AddTaskPageState extends State<AddTaskPage> {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color primaryColor = Theme.of(context).primaryColor;
+    final Color disabledColor = Theme.of(context).disabledColor;
+    final Color onPrimaryColor = Theme.of(context).colorScheme.onPrimary; // Teks di atas primary
+    final Color hintColor = Theme.of(context).hintColor;
+    final Color progressIndicatorColor = onPrimaryColor; // Teks di atas primary
+    final Color cardColor = Theme.of(context).cardColor;
+    final Color iconColor = Theme.of(context).iconTheme.color ?? hintColor;
+    // ---
+
     return Scaffold(
+      // Scaffold akan otomatis menggunakan scaffoldBackgroundColor
       appBar: AppBar(
+        // AppBar akan otomatis menggunakan appBarTheme
         leading: IconButton(
-          icon: Icon(Icons.close),
+          icon: Icon(Icons.close), // Akan menggunakan appBarTheme.iconTheme.color
           onPressed: () => Navigator.pop(context),
         ),
-        title: Text(widget.taskId == null ? 'Add Task' : 'Edit Task'),
+        title: Text(widget.taskId == null ? 'Add Task' : 'Edit Task'), // Akan menggunakan appBarTheme.titleTextStyle
         actions: [
           // ✅ BUTTON TESTING COACH MARK
           if (TESTING_MODE)
             IconButton(
               icon: Icon(
                 Icons.help_outline,
-                color: Colors.blue,
+                color: Colors.blue, // Biarkan biru untuk testing
               ),
               onPressed: _showCoachMark,
               tooltip: 'Show Coach Mark (Testing)',
@@ -408,28 +423,31 @@ class _AddTaskPageState extends State<AddTaskPage> {
                   height: 20,
                   width: 20,
                   child: CircularProgressIndicator(
-                    color: Colors.white,
+                    color: progressIndicatorColor, // GANTI
                     strokeWidth: 2,
                   ),
                 ),
               ),
             )
           else
-            TextButton(
-              onPressed: _isTaskReady() ? _addOrUpdateTask : null,
-              style: TextButton.styleFrom(
-                backgroundColor:
-                    _isTaskReady()
-                        ? Colors.green
-                        : Colors.grey.shade300, // Background button
-              ), // Disable jika belum siap
-              child: Text(
-                widget.taskId == null ? 'Add' : 'Save',
-                style: TextStyle(
-                  color:
+            Padding(
+              padding: const EdgeInsets.only(right: 8.0),
+              child: TextButton(
+                onPressed: _isTaskReady() ? _addOrUpdateTask : null,
+                style: TextButton.styleFrom(
+                  backgroundColor:
                       _isTaskReady()
-                          ? Colors.white
-                          : Colors.grey, // Warna berubah sesuai kesiapan
+                          ? primaryColor // GANTI
+                          : disabledColor, // GANTI
+                ),
+                child: Text(
+                  widget.taskId == null ? 'Add' : 'Save',
+                  style: TextStyle(
+                    color:
+                        _isTaskReady()
+                            ? onPrimaryColor // GANTI
+                            : hintColor, // GANTI
+                  ),
                 ),
               ),
             ),
@@ -446,8 +464,11 @@ class _AddTaskPageState extends State<AddTaskPage> {
                 controller: _titleController,
                 decoration: InputDecoration(
                   hintText: 'Add Task...',
+                  filled: true,
+                  fillColor: cardColor, // GANTI
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
+                    borderSide: BorderSide.none, // Hapus border agar menyatu
                   ),
                 ),
               ),
@@ -457,23 +478,27 @@ class _AddTaskPageState extends State<AddTaskPage> {
                 controller: _notesController,
                 decoration: InputDecoration(
                   hintText: 'Add Notes...',
+                  filled: true,
+                  fillColor: cardColor, // GANTI
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
+                    borderSide: BorderSide.none, // Hapus border
                   ),
                 ),
                 maxLines: 3,
               ),
               SizedBox(height: 16),
+              // ListTile akan transparan di atas scaffoldBackgroundColor
               ListTile(
                 key: _priorityKey,
                 title: Text('Priority'),
                 subtitle: Text(_getPriorityText(_selectedPriority)),
-                trailing: Icon(Icons.chevron_right),
+                trailing: Icon(Icons.chevron_right, color: iconColor), // GANTI
                 onTap: _showPriorityBottomSheet,
               ),
               ListTile(
                 key: _deadlineDateKey,
-                leading: Icon(Icons.calendar_today),
+                leading: Icon(Icons.calendar_today, color: iconColor), // GANTI
                 title: Text('Deadline (day)'),
                 trailing: Text(
                   _selectedDate != null
@@ -484,7 +509,7 @@ class _AddTaskPageState extends State<AddTaskPage> {
               ),
               ListTile(
                 key: _deadlineTimeKey,
-                leading: Icon(Icons.access_time),
+                leading: Icon(Icons.access_time, color: iconColor), // GANTI
                 title: Text('Deadline (time)'),
                 trailing: Text(
                   _selectedTime != null

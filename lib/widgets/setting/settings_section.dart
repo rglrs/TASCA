@@ -12,7 +12,10 @@ class SettingsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final subtitleColor = Colors.grey.shade600;
+    // --- Ambil warna dari Tema ---
+    final Color subtitleColor = Theme.of(context).hintColor;
+    final Color cardColor = Theme.of(context).cardColor;
+    // ---
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -21,12 +24,12 @@ class SettingsSection extends StatelessWidget {
           padding: const EdgeInsets.only(left: 12.0, bottom: 8.0),
           child: Text(
             title,
-            style: TextStyle(color: subtitleColor, fontSize: 16),
+            style: TextStyle(color: subtitleColor, fontSize: 16), // GANTI
           ),
         ),
         Container(
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: cardColor, // GANTI
             borderRadius: BorderRadius.circular(16),
           ),
           child: Column(

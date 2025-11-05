@@ -12,15 +12,20 @@ class TodoSelectionFAB extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // --- Ambil warna dari Tema ---
+    final Color errorColor = Theme.of(context).colorScheme.error;
+    final Color onErrorColor = Theme.of(context).colorScheme.onError; // Biasanya putih
+    // ---
+
     return Padding(
       padding: const EdgeInsets.only(bottom: 90.0),
       child: FloatingActionButton.extended(
         onPressed: onPressed,
-        backgroundColor: Colors.red,
-        icon: const Icon(Icons.delete_outline, color: Colors.white),
+        backgroundColor: errorColor, // GANTI
+        icon: Icon(Icons.delete_outline, color: onErrorColor), // GANTI
         label: Text(
           'Hapus ($selectedCount)',
-          style: const TextStyle(color: Colors.white),
+          style: TextStyle(color: onErrorColor), // GANTI
         ),
         extendedPadding: const EdgeInsets.symmetric(horizontal: 16),
       ),
